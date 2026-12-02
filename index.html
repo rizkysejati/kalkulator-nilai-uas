@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kalkulator Nilai UAS</title>
+  <meta name="description" content="Hitung nilai UAS minimal yang kamu butuhkan untuk mencapai target nilai akhir.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">N</span>
+          <div>
+            <h1>Kalkulator Nilai UAS</h1>
+            <div class="ver">Versi 1.0</div>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Menu">
+          <button type="button" aria-current="page">Kalkulator</button>
+          <button type="button" disabled title="Hadir di versi 1.1">Skenario<small>1.1</small></button>
+          <button type="button" disabled title="Hadir di versi 2.0">Mata kuliah<small>2.0</small></button>
+          <button type="button" disabled title="Hadir di versi 2.0">IPS<small>2.0</small></button>
+        </nav>
+      </header>
+
+      <main class="grid">
+        <section class="card s8" aria-labelledby="h-hero">
+          <div class="hero-top">
+            <div>
+              <div class="eyebrow" id="h-hero">Nilai sementara</div>
+              <div class="big" id="known">0,0</div>
+              <div class="sub" id="known-sub"></div>
+            </div>
+            <div class="field-block">
+              <label for="course">Mata kuliah</label>
+              <input class="text-in" id="course" type="text" value="Contoh Mata Kuliah" autocomplete="off">
+            </div>
+          </div>
+          <div class="eyebrow" style="margin-bottom:8px">Target nilai akhir</div>
+          <div class="seg" id="targets" role="group" aria-label="Target nilai akhir"></div>
+        </section>
+
+        <section class="card lime s4" aria-live="polite" aria-labelledby="h-res">
+          <div>
+            <div class="eyebrow" id="h-res">Yang kamu butuhkan</div>
+            <div class="big" id="res-big">–</div>
+            <div class="sub" id="res-sub"></div>
+          </div>
+          <span class="pill" id="res-pill"></span>
+          <div class="tiles">
+            <div class="tile"><b id="t-max">–</b><span>Nilai akhir maksimal</span></div>
+            <div class="tile"><b id="t-min">–</b><span>Nilai akhir minimal</span></div>
+          </div>
+        </section>
+
+        <section class="card s7" aria-labelledby="h-comp">
+          <div class="head">
+            <h2 id="h-comp">Komponen nilai</h2>
+            <span class="chip" id="wchip"></span>
+          </div>
+          <div class="cols" aria-hidden="true"><span>Komponen</span><span>Bobot (%)</span><span>Nilai</span><span></span></div>
+          <div class="rows" id="rows"></div>
+          <div style="margin-top:14px"><button type="button" class="btn" id="add">+ Tambah komponen</button></div>
+          <p class="hint">Kosongkan kolom nilai pada komponen yang belum keluar, biasanya UAS. Angka di atas adalah contoh, ganti dengan nilaimu.</p>
+          <p class="note warn" id="issue" role="alert" hidden></p>
+        </section>
+
+        <div class="stack s5">
+          <section class="card" aria-labelledby="h-ring">
+            <div class="head" style="margin-bottom:12px"><h2 id="h-ring">Progres ke target</h2></div>
+            <div class="ring-wrap">
+              <div class="ring">
+                <svg viewBox="0 0 136 136" aria-hidden="true">
+                  <circle class="bg" cx="68" cy="68" r="56"></circle>
+                  <circle class="fg" id="ring-fg" cx="68" cy="68" r="56"></circle>
+                </svg>
+                <div class="mid"><b id="ring-n">0</b><span id="ring-of"></span></div>
+              </div>
+              <div class="ring-text">
+                <div class="sub" id="ring-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="h-scale">
+            <div class="head" style="margin-bottom:12px"><h2 id="h-scale">Skala nilai kampus</h2></div>
+            <div class="scale" id="scale"></div>
+            <p class="hint">Isi batas nilai minimal untuk tiap huruf. Tiap kampus dan dosen bisa berbeda, sesuaikan dengan silabus.</p>
+          </section>
+        </div>
+
+        <section class="card s12" aria-labelledby="h-road">
+          <div class="head" style="margin-bottom:12px"><h2 id="h-road">Rencana versi</h2></div>
+          <div class="road">
+            <div class="ver-card now"><b>1.0 · Kamu di sini</b><p>Hitung nilai UAS minimal untuk target A sampai D.</p></div>
+            <div class="ver-card"><b>1.1</b><p>Tabel skenario, slider simulasi, template bobot, simpan otomatis, mode gelap.</p></div>
+            <div class="ver-card"><b>2.0</b><p>Banyak mata kuliah, prediksi IPS dari SKS, syarat minimal, mode kehadiran.</p></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
