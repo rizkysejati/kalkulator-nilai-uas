@@ -23,6 +23,6 @@ Buka `index.html` di browser, atau pakai ekstensi Live Server di VS Code.
 
 ## Rencana versi
 
-- **1.0** Hitung UAS minimal untuk target A sampai D, skala nilai bisa diatur.
-- **1.1** Tabel skenario, slider simulasi, template bobot, simpan otomatis (localStorage), tombol mode gelap.
+- **1.0** (selesai) Hitung UAS minimal untuk target A sampai D, skala nilai bisa diatur.
+- **1.1** (sekarang) Tabel skenario, slider simulasi, template bobot, simpan otomatis (localStorage), tombol mode gelap.
 - **2.0** Banyak mata kuliah, prediksi IPS dari SKS, syarat minimal, mode kehadiran.
