@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kalkulator Nilai UAS</title>
-  <meta name="description" content="Hitung nilai UAS minimal yang kamu butuhkan untuk mencapai target nilai akhir.">
+  <meta name="description" content="Hitung nilai UAS minimal untuk target nilai akhir, dan prediksi IPS dari semua mata kuliah.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -24,70 +24,83 @@
         <span class="logo" aria-hidden="true">N</span>
         <div>
           <h1>Kalkulator Nilai UAS</h1>
-          <div class="ver">Versi 1.1</div>
+          <div class="ver">Versi 2.0</div>
         </div>
       </div>
       <div class="top-right">
         <nav class="nav" aria-label="Menu">
-          <a href="#kalkulator" aria-current="page">Kalkulator</a>
-          <a href="#skenario">Skenario</a>
-          <button type="button" disabled title="Hadir di versi 2.0">Mata kuliah<small>2.0</small></button>
-          <button type="button" disabled title="Hadir di versi 2.0">IPS<small>2.0</small></button>
+          <a href="#kalkulator" data-route="kalkulator">Kalkulator</a>
+          <a href="#skenario" data-route="skenario">Skenario</a>
+          <a href="#matkul" data-route="matkul">Mata kuliah</a>
+          <a href="#ips" data-route="ips">IPS</a>
         </nav>
         <button type="button" class="btn ghost" id="theme">Mode gelap</button>
       </div>
     </header>
 
-    <main class="grid" id="kalkulator">
-      <section class="card s8" aria-labelledby="h-hero">
-        <div class="hero-top">
+    <main>
+      <!-- ============ Kalkulator (mata kuliah aktif) ============ -->
+      <div class="view grid" id="view-kalkulator">
+        <section class="card s12 bar" aria-label="Pilih mata kuliah">
+          <span class="eyebrow">Mata kuliah</span>
+          <div class="seg" id="course-bar" role="group" aria-label="Daftar mata kuliah"></div>
+        </section>
+
+        <section class="card s8" aria-labelledby="h-hero">
+          <div class="hero-top">
+            <div>
+              <div class="eyebrow" id="h-hero">Nilai sementara</div>
+              <div class="big" id="known">0,0</div>
+              <div class="sub" id="known-sub"></div>
+            </div>
+            <div class="field-pair">
+              <div class="field-block">
+                <label for="course">Nama mata kuliah</label>
+                <input class="text-in" id="course" type="text" autocomplete="off" maxlength="80">
+              </div>
+              <div class="field-block narrow">
+                <label for="sks">SKS</label>
+                <input class="num-in" id="sks" type="number" min="1" max="30" step="1" inputmode="numeric">
+              </div>
+            </div>
+          </div>
+          <div class="eyebrow" style="margin-bottom:8px">Target nilai akhir</div>
+          <div class="seg" id="targets" role="group" aria-label="Target nilai akhir"></div>
+        </section>
+
+        <section class="card lime s4" aria-live="polite" aria-labelledby="h-res">
           <div>
-            <div class="eyebrow" id="h-hero">Nilai sementara</div>
-            <div class="big" id="known">0,0</div>
-            <div class="sub" id="known-sub"></div>
+            <div class="eyebrow" id="h-res">Yang kamu butuhkan</div>
+            <div class="big" id="res-big">–</div>
+            <div class="sub" id="res-sub"></div>
           </div>
-          <div class="field-block">
-            <label for="course">Mata kuliah</label>
-            <input class="text-in" id="course" type="text" autocomplete="off" maxlength="80">
+          <span class="pill" id="res-pill"></span>
+          <div class="tiles">
+            <div class="tile"><b id="t-max">–</b><span>Nilai akhir maksimal</span></div>
+            <div class="tile"><b id="t-min">–</b><span>Nilai akhir minimal</span></div>
           </div>
-        </div>
-        <div class="eyebrow" style="margin-bottom:8px">Target nilai akhir</div>
-        <div class="seg" id="targets" role="group" aria-label="Target nilai akhir"></div>
-      </section>
+        </section>
 
-      <section class="card lime s4" aria-live="polite" aria-labelledby="h-res">
-        <div>
-          <div class="eyebrow" id="h-res">Yang kamu butuhkan</div>
-          <div class="big" id="res-big">–</div>
-          <div class="sub" id="res-sub"></div>
-        </div>
-        <span class="pill" id="res-pill"></span>
-        <div class="tiles">
-          <div class="tile"><b id="t-max">–</b><span>Nilai akhir maksimal</span></div>
-          <div class="tile"><b id="t-min">–</b><span>Nilai akhir minimal</span></div>
-        </div>
-      </section>
+        <div class="stack s7">
+        <section class="card" aria-labelledby="h-comp">
+          <div class="head">
+            <h2 id="h-comp">Komponen nilai</h2>
+            <span class="chip" id="wchip"></span>
+          </div>
+          <div class="presets">
+            <span class="eyebrow">Template bobot</span>
+            <div class="seg" id="presets" role="group" aria-label="Template bobot"></div>
+          </div>
+          <div class="cols" aria-hidden="true"><span>Komponen</span><span>Bobot (%)</span><span>Nilai</span><span></span><span></span></div>
+          <div class="rows" id="rows"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="add">+ Tambah komponen</button>
+            <button type="button" class="btn ghost" id="del-course">Hapus mata kuliah ini</button>
+          </div>
+          <p class="hint">Kosongkan kolom nilai pada komponen yang belum keluar, biasanya UAS. Tombol ⋯ di tiap baris membuka syarat nilai minimal dan mode kehadiran. Memilih template tidak menghapus nilai komponen yang namanya sama.</p>
+          <p class="note warn" id="issue" role="alert" hidden></p>
+        </section>
 
-      <section class="card s7" aria-labelledby="h-comp">
-        <div class="head">
-          <h2 id="h-comp">Komponen nilai</h2>
-          <span class="chip" id="wchip"></span>
-        </div>
-        <div class="presets">
-          <span class="eyebrow">Template bobot</span>
-          <div class="seg" id="presets" role="group" aria-label="Template bobot"></div>
-        </div>
-        <div class="cols" aria-hidden="true"><span>Komponen</span><span>Bobot (%)</span><span>Nilai</span><span></span></div>
-        <div class="rows" id="rows"></div>
-        <div class="actions">
-          <button type="button" class="btn" id="add">+ Tambah komponen</button>
-          <button type="button" class="btn ghost" id="reset">Reset ke contoh</button>
-        </div>
-        <p class="hint">Kosongkan kolom nilai pada komponen yang belum keluar, biasanya UAS. Memilih template tidak menghapus nilai komponen yang namanya sama.</p>
-        <p class="note warn" id="issue" role="alert" hidden></p>
-      </section>
-
-      <div class="stack s5">
         <section class="card" aria-labelledby="h-ring">
           <div class="head" style="margin-bottom:12px"><h2 id="h-ring">Progres ke target</h2></div>
           <div class="ring-wrap">
@@ -103,49 +116,130 @@
             </div>
           </div>
         </section>
+        </div>
 
-        <section class="card" aria-labelledby="h-scale">
-          <div class="head" style="margin-bottom:12px"><h2 id="h-scale">Skala nilai kampus</h2></div>
-          <div class="scale" id="scale"></div>
-          <p class="hint">Isi batas nilai minimal untuk tiap huruf. Tiap kampus dan dosen bisa berbeda, sesuaikan dengan silabus.</p>
+        <div class="stack s5 top">
+
+          <section class="card" aria-labelledby="h-scale">
+            <div class="head" style="margin-bottom:12px"><h2 id="h-scale">Skala nilai kampus</h2></div>
+            <div class="scale-head" aria-hidden="true"><span>Huruf</span><span>Nilai ≥</span><span>Poin IPS</span></div>
+            <div class="scale" id="scale"></div>
+            <div class="field-block" style="margin-top:14px">
+              <label for="rounding">Pembulatan nilai akhir</label>
+              <select class="text-in" id="rounding">
+                <option value="none">Tanpa pembulatan</option>
+                <option value="nearest">Ke bilangan bulat terdekat (84,5 jadi 85)</option>
+              </select>
+            </div>
+            <p class="hint">Berlaku untuk semua mata kuliah. Tiap kampus dan dosen bisa berbeda, sesuaikan dengan silabus. Nilai di bawah batas D dihitung E (poin 0).</p>
+          </section>
+        </div>
+
+        <section class="card s7" id="skenario" aria-labelledby="h-scen">
+          <div class="head" style="margin-bottom:6px"><h2 id="h-scen">Tabel skenario</h2></div>
+          <p class="sub" id="scen-cap" style="margin:0 0 14px"></p>
+          <p class="note warn" id="scen-msg" hidden></p>
+          <div class="scen" id="scen"></div>
+          <p class="hint">Klik salah satu baris untuk menjadikannya target.</p>
+        </section>
+
+        <section class="card s5" aria-labelledby="h-sim">
+          <div class="head" style="margin-bottom:12px"><h2 id="h-sim">Simulasi nilai UAS</h2></div>
+          <div class="eyebrow" id="sim-label"></div>
+          <div class="big" id="sim-val">0</div>
+          <input type="range" id="sim" class="range" min="0" max="100" step="1" value="75" aria-labelledby="sim-label">
+          <div class="range-scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+          <p class="note warn" id="sim-warn" hidden></p>
+          <div class="stats" aria-live="polite">
+            <div class="stat"><b id="sim-final">–</b><span>Nilai akhir</span></div>
+            <div class="stat"><b id="sim-letter">–</b><span>Huruf mutu</span></div>
+            <div class="stat"><b id="sim-gap">–</b><span>Selisih ke target</span></div>
+          </div>
+          <div class="actions"><button type="button" class="btn ghost" id="sim-fit">Pakai nilai minimal</button></div>
         </section>
       </div>
 
-      <section class="card s7" id="skenario" aria-labelledby="h-scen">
-        <div class="head" style="margin-bottom:6px"><h2 id="h-scen">Tabel skenario</h2></div>
-        <p class="sub" id="scen-cap" style="margin:0 0 14px"></p>
-        <p class="note warn" id="scen-msg" hidden></p>
-        <div class="scen" id="scen"></div>
-        <p class="hint">Klik salah satu baris untuk menjadikannya target.</p>
-      </section>
+      <!-- ============ Dashboard semua mata kuliah ============ -->
+      <div class="view grid" id="view-matkul" hidden>
+        <section class="card lime s12" aria-labelledby="h-mk">
+          <div class="sum">
+            <div>
+              <div class="eyebrow" id="h-mk">IPS jika semua target tercapai</div>
+              <div class="big" id="mk-ips">–</div>
+            </div>
+            <div class="tiles tiles3">
+              <div class="tile"><b id="mk-count">0</b><span>Mata kuliah</span></div>
+              <div class="tile"><b id="mk-sks">0</b><span>Total SKS</span></div>
+              <div class="tile"><b id="mk-risk">0</b><span>Perlu perhatian</span></div>
+            </div>
+          </div>
+        </section>
+        <div class="mk-grid s12" id="mk-grid"></div>
+        <section class="card s12 danger-zone">
+          <div class="head" style="margin-bottom:0">
+            <div>
+              <h2>Data</h2>
+              <p class="sub" style="margin:4px 0 0">Semua data tersimpan di browser ini saja. Reset mengembalikan data contoh.</p>
+            </div>
+            <button type="button" class="btn ghost" id="reset">Reset semua data</button>
+          </div>
+        </section>
+      </div>
 
-      <section class="card s5" aria-labelledby="h-sim">
-        <div class="head" style="margin-bottom:12px"><h2 id="h-sim">Simulasi nilai UAS</h2></div>
-        <div class="eyebrow" id="sim-label"></div>
-        <div class="big" id="sim-val">0</div>
-        <input type="range" id="sim" class="range" min="0" max="100" step="1" value="75" aria-labelledby="sim-label">
-        <div class="range-scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
-        <div class="stats" aria-live="polite">
-          <div class="stat"><b id="sim-final">–</b><span>Nilai akhir</span></div>
-          <div class="stat"><b id="sim-letter">–</b><span>Huruf mutu</span></div>
-          <div class="stat"><b id="sim-gap">–</b><span>Selisih ke target</span></div>
-        </div>
-        <div class="actions"><button type="button" class="btn ghost" id="sim-fit">Pakai nilai minimal</button></div>
-      </section>
+      <!-- ============ Prediksi IPS ============ -->
+      <div class="view grid" id="view-ips" hidden>
+        <section class="card lime s5" aria-labelledby="h-ips">
+          <div>
+            <div class="eyebrow" id="h-ips">IPS jika semua target tercapai</div>
+            <div class="big" id="ips-big">–</div>
+            <div class="sub" id="ips-note"></div>
+          </div>
+          <div class="tiles">
+            <div class="tile"><b id="ips-max">–</b><span>IPS maksimal</span></div>
+            <div class="tile"><b id="ips-min">–</b><span>IPS minimal</span></div>
+          </div>
+          <div class="sub">Total <b id="ips-sks">0</b> SKS dihitung</div>
+        </section>
 
-      <section class="card s12" aria-labelledby="h-road">
-        <div class="head" style="margin-bottom:12px"><h2 id="h-road">Rencana versi</h2></div>
-        <div class="road">
-          <div class="ver-card"><b>1.0 · Selesai</b><p>Hitung nilai UAS minimal untuk target A sampai D.</p></div>
-          <div class="ver-card now"><b>1.1 · Kamu di sini</b><p>Tabel skenario, slider simulasi, template bobot, simpan otomatis, mode gelap.</p></div>
-          <div class="ver-card"><b>2.0</b><p>Banyak mata kuliah, prediksi IPS dari SKS, syarat minimal, mode kehadiran.</p></div>
-        </div>
-      </section>
+        <section class="card s7" aria-labelledby="h-ipst">
+          <div class="head"><h2 id="h-ipst">Rincian per mata kuliah</h2></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Mata kuliah</th><th class="r">SKS</th><th class="r">Target</th><th class="r">Poin</th><th class="r">Rentang</th></tr></thead>
+              <tbody id="ips-table"></tbody>
+            </table>
+          </div>
+          <p class="hint">Rentang adalah huruf terendah sampai tertinggi yang masih mungkin diraih dari nilai sekarang.</p>
+        </section>
+
+        <section class="card s7" aria-labelledby="h-prio">
+          <div class="head" style="margin-bottom:6px"><h2 id="h-prio">Prioritas: kalau naik satu huruf</h2></div>
+          <p class="sub" style="margin:0 0 14px">Urut dari yang paling menambah IPS dan masih mungkin dicapai.</p>
+          <ol class="prio" id="prio"></ol>
+        </section>
+
+        <section class="card s5" aria-labelledby="h-exp">
+          <div class="head" style="margin-bottom:12px"><h2 id="h-exp">Simpan hasil</h2></div>
+          <p class="sub" style="margin:0 0 14px">Simpan ringkasan IPS sebagai gambar, atau cetak lalu pilih "Simpan sebagai PDF" di dialog printer.</p>
+          <div class="actions" style="margin-top:0">
+            <button type="button" class="btn" id="btn-png">Simpan gambar (PNG)</button>
+            <button type="button" class="btn ghost" id="btn-print">Cetak / PDF</button>
+          </div>
+          <p class="note" id="export-msg" hidden></p>
+        </section>
+      </div>
     </main>
 
     <p class="foot" id="save-note"></p>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="js/util.js" defer></script>
+  <script src="js/calc.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/view-kalkulator.js" defer></script>
+  <script src="js/view-matkul.js" defer></script>
+  <script src="js/view-ips.js" defer></script>
+  <script src="js/export.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
