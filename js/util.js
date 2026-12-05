@@ -58,6 +58,15 @@
     return NU.h('input', props);
   };
 
+  /* JSON dengan urutan kunci tetap, untuk membandingkan data (jsonb di database tidak menjaga urutan kunci) */
+  NU.canon = function canon(v) {
+    if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+    if (v && typeof v === 'object') {
+      return '{' + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+    }
+    return JSON.stringify(v === undefined ? null : v);
+  };
+
   /* Tombol dua langkah: klik pertama meminta konfirmasi, klik kedua menjalankan */
   NU.twoStep = function (btn, confirmText, action) {
     var armed = false, timer = null, original = btn.textContent;

@@ -269,8 +269,27 @@ select.text-in { appearance: auto; cursor: pointer; }
 @media print {
   :root, :root[data-theme="dark"] { --bg: #fff; --card: #fff; --ink: #111; --muted: #555; --line: #ccc; --field: #f2f2f2; --lime: #cfeea5; --on-lime: #111; --btn: #111; --on-btn: #fff; --good: #167A3A; --warn: #b3360a; }
   body { padding: 0; font-size: 12px; }
-  .top-right, .actions, .nav, #theme, .foot, #btn-png, #btn-print, #export-msg, .danger-zone, .icon-btn { display: none !important; }
+  .top-right, .actions, .nav, #theme, #akun-btn, .foot, #btn-png, #btn-print, #export-msg, .danger-zone, .icon-btn { display: none !important; }
   .card { border: 1px solid var(--line); break-inside: avoid; border-radius: 16px; }
   .lime::after { display: none; }
   .mk-card { border: 1px solid var(--line); }
 }
+
+/* ---------- v2.5: watermark, dialog akun, link bagikan ---------- */
+.watermark { display: flex; justify-content: center; align-items: center; gap: 6px 10px; flex-wrap: wrap; margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+.watermark b { color: var(--ink); font-weight: 700; }
+.watermark a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--lime); text-decoration-thickness: 2px; }
+.watermark a:hover { text-decoration-color: var(--btn); }
+
+.dlg { border: 0; border-radius: 28px; padding: 24px; background: var(--card); color: var(--ink); width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow-y: auto; }
+.dlg::backdrop { background: rgba(10, 14, 11, .55); }
+.dlg-form { display: flex; flex-direction: column; gap: 12px; }
+.dlg-email { margin: 0 0 6px; font-weight: 700; overflow-wrap: anywhere; }
+.dlg-hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.dlg-h3 { margin: 0 0 6px; font-size: 14px; }
+.conflict { margin: 12px 0; padding: 14px 16px; border-radius: 18px; background: var(--field); border: 1px solid var(--warn); font-size: 13px; }
+.share-out { display: flex; gap: 8px; margin-top: 12px; }
+.share-out .text-in { flex: 1 1 auto; }
+#view-share .scen-bar { display: none; }
+
+a.btn { text-decoration: none; display: inline-block; }

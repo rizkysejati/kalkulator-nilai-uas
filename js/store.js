@@ -114,6 +114,22 @@
     } catch (e) { return null; }
   }
 
+  /* Bentuk data yang disimpan (tanpa id sementara). Dipakai localStorage dan cloud. */
+  function serialize(o) {
+    var idx = 0;
+    o.courses.forEach(function (c, i) { if (c.id === o.activeId) idx = i; });
+    return {
+      v: 2, active: idx, rounding: o.rounding, scale: o.scale,
+      courses: o.courses.map(function (c) {
+        return {
+          name: c.name, sks: c.sks, target: c.target, sim: c.sim,
+          rows: c.rows.map(function (r) { return { name: r.name, w: r.w, s: r.s, min: r.min, att: r.att }; })
+        };
+      })
+    };
+  }
+  var PRISTINE = NU.canon(serialize(defaultData()));
+
   var store = NU.store = {
     state: S,
     presets: PRESETS,
@@ -144,18 +160,19 @@
     },
     reset: function () { setAll(defaultData()); store.save(); },
 
+    exportData: function () { return serialize(S); },
+    importData: function (d) {
+      var p = parseData(d);
+      if (!p) return false;
+      setAll(p);
+      store.save();
+      return true;
+    },
+    isPristine: function () { return NU.canon(serialize(S)) === PRISTINE; },
+    afterSave: null,
+
     save: function () {
-      var idx = 0;
-      S.courses.forEach(function (c, i) { if (c.id === S.activeId) idx = i; });
-      var data = {
-        v: 2, active: idx, rounding: S.rounding, scale: S.scale,
-        courses: S.courses.map(function (c) {
-          return {
-            name: c.name, sks: c.sks, target: c.target, sim: c.sim,
-            rows: c.rows.map(function (r) { return { name: r.name, w: r.w, s: r.s, min: r.min, att: r.att }; })
-          };
-        })
-      };
+      var data = serialize(S);
       try { localStorage.setItem(KEY, JSON.stringify(data)); store.saveOk = true; }
       catch (e) { store.saveOk = false; }
       var note = document.getElementById('save-note');
@@ -164,6 +181,7 @@
           ? 'Tersimpan otomatis di perangkat ini.'
           : 'Penyimpanan otomatis tidak tersedia di browser ini, data hilang saat halaman ditutup.';
       }
+      if (store.afterSave) store.afterSave();
     }
   };
 

@@ -24,7 +24,7 @@
         <span class="logo" aria-hidden="true">N</span>
         <div>
           <h1>Kalkulator Nilai UAS</h1>
-          <div class="ver">Versi 2.0</div>
+          <div class="ver">Versi 2.5</div>
         </div>
       </div>
       <div class="top-right">
@@ -34,6 +34,7 @@
           <a href="#matkul" data-route="matkul">Mata kuliah</a>
           <a href="#ips" data-route="ips">IPS</a>
         </nav>
+        <button type="button" class="btn ghost" id="akun-btn" hidden>Masuk</button>
         <button type="button" class="btn ghost" id="theme">Mode gelap</button>
       </div>
     </header>
@@ -228,10 +229,107 @@
           <p class="note" id="export-msg" hidden></p>
         </section>
       </div>
+
+      <!-- ============ Tampilan baca-saja untuk link bagikan ============ -->
+      <div class="view grid" id="view-share" hidden>
+        <section class="card lime s5" aria-labelledby="h-sv">
+          <div>
+            <div class="eyebrow" id="h-sv">Prediksi IPS yang dibagikan</div>
+            <div class="big" id="sv-ips">–</div>
+            <div class="sub" id="sv-note"></div>
+          </div>
+          <div class="tiles">
+            <div class="tile"><b id="sv-max">–</b><span>IPS maksimal</span></div>
+            <div class="tile"><b id="sv-min">–</b><span>IPS minimal</span></div>
+          </div>
+          <div class="sub">Total <b id="sv-sks">0</b> SKS dihitung</div>
+        </section>
+        <section class="card s7" aria-labelledby="h-svt">
+          <div class="head"><h2 id="h-svt">Rincian per mata kuliah</h2></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Mata kuliah</th><th class="r">SKS</th><th class="r">Target</th><th class="r">Poin</th><th class="r">Rentang</th></tr></thead>
+              <tbody id="sv-table"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="share-state">Memuat…</p>
+        </section>
+        <section class="card s12">
+          <div class="head" style="margin-bottom:0">
+            <p class="sub" style="margin:0">Tampilan baca saja. Angka ini estimasi dari pemilik link, bukan nilai resmi.</p>
+            <a class="btn" id="sv-own" href="./">Buat kalkulator sendiri</a>
+          </div>
+        </section>
+      </div>
     </main>
 
     <p class="foot" id="save-note"></p>
+
+    <p class="foot" id="cloud-note" hidden></p>
+
+    <footer class="watermark">
+      <span>Dibuat oleh <b>Rizky Dwi Karunia Sejati</b></span>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="https://github.com/rizkysejati/" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="https://www.instagram.com/iky.ikyy_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </footer>
   </div>
+
+  <!-- ============ Dialog akun (hanya aktif kalau js/config.js terisi) ============ -->
+  <dialog class="dlg" id="akun" aria-labelledby="h-akun">
+    <div class="head" style="margin-bottom:12px">
+      <h2 id="h-akun">Akun</h2>
+      <button type="button" class="icon-btn" id="akun-close" aria-label="Tutup">×</button>
+    </div>
+
+    <div id="akun-guest">
+      <p class="sub" style="margin:0 0 14px">Masuk supaya data tersimpan di cloud dan bisa dibuka dari HP maupun laptop. Tanpa akun, aplikasi tetap berjalan seperti biasa dengan data di perangkat ini.</p>
+      <form id="akun-form" class="dlg-form" novalidate>
+        <div class="field-block"><label for="akun-mail">Email</label>
+          <input class="text-in" id="akun-mail" type="email" autocomplete="email" inputmode="email"></div>
+        <div class="field-block"><label for="akun-pass">Kata sandi (minimal 6 karakter)</label>
+          <input class="text-in" id="akun-pass" type="password" autocomplete="current-password"></div>
+        <div class="actions" style="margin-top:4px">
+          <button type="submit" class="btn" id="akun-in">Masuk</button>
+          <button type="button" class="btn ghost" id="akun-up">Daftar</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="akun-user" hidden>
+      <p class="sub" style="margin:0">Masuk sebagai</p>
+      <p class="dlg-email" id="akun-email"></p>
+      <p class="sub" id="akun-status" aria-live="polite"></p>
+
+      <div id="akun-conflict" class="conflict" hidden>
+        <p id="conflict-text" style="margin:0 0 10px"></p>
+        <div class="actions" style="margin-top:0">
+          <button type="button" class="btn" id="use-cloud">Pakai data cloud</button>
+          <button type="button" class="btn ghost" id="use-local">Pakai data perangkat ini</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="sync-now">Sinkronkan sekarang</button>
+        <button type="button" class="btn ghost" id="akun-out">Keluar</button>
+      </div>
+
+      <hr class="dlg-hr">
+      <h3 class="dlg-h3">Link bagikan</h3>
+      <p class="sub" style="margin:0 0 10px">Buat link baca-saja berisi ringkasan IPS dan daftar mata kuliahmu. Siapa pun yang punya link bisa melihatnya, tapi tidak bisa mengubah datamu.</p>
+      <div class="actions" style="margin-top:0">
+        <button type="button" class="btn" id="share-make">Buat link</button>
+        <button type="button" class="btn ghost" id="share-revoke">Cabut semua link</button>
+      </div>
+      <div class="share-out" id="share-out" hidden>
+        <input class="text-in" id="share-url" type="text" readonly aria-label="Link bagikan">
+        <button type="button" class="btn ghost" id="share-copy">Salin</button>
+      </div>
+      <p class="note" id="share-msg" role="status"></p>
+    </div>
+    <p class="note warn" id="akun-msg" role="alert"></p>
+  </dialog>
 
   <script src="js/util.js" defer></script>
   <script src="js/calc.js" defer></script>
@@ -239,7 +337,12 @@
   <script src="js/view-kalkulator.js" defer></script>
   <script src="js/view-matkul.js" defer></script>
   <script src="js/view-ips.js" defer></script>
+  <script src="js/view-share.js" defer></script>
   <script src="js/export.js" defer></script>
+  <!-- Cloud (opsional): isi js/config.js untuk mengaktifkan -->
+  <script src="js/config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
+  <script src="js/cloud.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

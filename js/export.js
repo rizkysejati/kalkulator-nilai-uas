@@ -91,6 +91,9 @@
       ctx.textAlign = 'left'; ctx.fillStyle = MUTED; ctx.font = '500 16px ' + FONT;
       var date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
       ctx.fillText('Kalkulator Nilai UAS · ' + date + ' · Estimasi, bukan nilai resmi', PAD, H - 40);
+      ctx.textAlign = 'right'; ctx.fillStyle = INK; ctx.font = '700 16px ' + FONT;
+      ctx.fillText('github.com/rizkysejati · @iky.ikyy_', W - PAD, H - 40);
+      ctx.textAlign = 'left';
 
       cv.toBlob(function (blob) {
         if (!blob) { say('Gagal membuat gambar di browser ini.', true); return; }

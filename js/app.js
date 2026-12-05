@@ -86,5 +86,10 @@
     }
     show(r);
   });
-  show(location.hash.replace('#', '') || 'kalkulator');
+  /* Link bagikan: ?s=<id> membuka tampilan baca-saja */
+  var shareId = new URLSearchParams(location.search).get('s');
+  var shareMode = !!shareId && /^[a-z0-9]{8,32}$/.test(shareId);
+  NU.cloud.init(shareMode);
+  if (shareMode && NU.cloud.enabled()) NU.viewShare.open(shareId);
+  else show(location.hash.replace('#', '') || 'kalkulator');
 })();

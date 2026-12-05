@@ -1,34 +1,32 @@
 # Kalkulator Nilai UAS
 
-Web statis (HTML, CSS, JavaScript murni, tanpa build) untuk menghitung nilai UAS minimal yang dibutuhkan agar mencapai target nilai akhir, lalu memprediksi IPS dari semua mata kuliah.
+Web statis (HTML, CSS, JavaScript murni, tanpa build) untuk menghitung nilai UAS minimal yang dibutuhkan agar mencapai target nilai akhir, lalu memprediksi IPS dari semua mata kuliah. Akun dan sinkronisasi cloud bersifat opsional.
 
 ## Struktur
 
 ```
-index.html          # kerangka halaman (3 tampilan: Kalkulator, Mata kuliah, IPS)
-style.css           # seluruh tampilan, tema terang/gelap, gaya cetak
+index.html           # kerangka halaman (Kalkulator, Mata kuliah, IPS, link bagikan, dialog akun)
+style.css            # seluruh tampilan, tema terang/gelap, gaya cetak
+supabase.sql         # skema database + aturan keamanan (dijalankan sekali di Supabase)
 js/
-  util.js           # fungsi bantu (format angka, pembuat elemen)
-  calc.js           # hitungan murni: evaluasi nilai, IPS, prioritas (bisa diuji di Node)
-  store.js          # data, localStorage, migrasi dari versi 1.x
-  view-kalkulator.js# tampilan kalkulator satu mata kuliah
-  view-matkul.js    # dashboard semua mata kuliah
-  view-ips.js       # prediksi IPS dan prioritas
-  export.js         # ekspor ringkasan IPS ke PNG
-  app.js            # navigasi, tema, inisialisasi (dimuat terakhir)
+  util.js            # fungsi bantu (format angka, pembuat elemen, canon)
+  calc.js            # hitungan murni: evaluasi nilai, IPS, prioritas (bisa diuji di Node)
+  store.js           # data, localStorage, migrasi dari versi 1.x, ekspor/impor data
+  view-kalkulator.js # tampilan kalkulator satu mata kuliah
+  view-matkul.js     # dashboard semua mata kuliah
+  view-ips.js        # prediksi IPS dan prioritas
+  view-share.js      # tampilan baca-saja untuk link bagikan
+  export.js          # ekspor ringkasan IPS ke PNG
+  config.js          # URL dan kunci Supabase (kosong = fitur akun mati)
+  cloud.js           # akun, sinkronisasi, link bagikan
+  app.js             # navigasi, tema, inisialisasi (dimuat terakhir)
 ```
 
-Urutan `<script>` di `index.html` penting: `util`, `calc`, `store`, lalu tampilan, `export`, `app`.
+Urutan `<script>` di `index.html` penting. Jangan diubah.
 
 ## Jalankan lokal
 
-Buka `index.html` di browser, atau pakai ekstensi Live Server di VS Code.
-
-## Uji hitungan (opsional)
-
-```bash
-node -e "const C=require('./js/calc.js'); console.log(Object.keys(C))"
-```
+Buka `index.html` di browser, atau pakai ekstensi Live Server di VS Code. Tanpa isi `js/config.js`, aplikasi berjalan penuh dengan data di perangkat.
 
 ## Deploy ke Vercel
 
@@ -37,10 +35,42 @@ node -e "const C=require('./js/calc.js'); console.log(Object.keys(C))"
 3. Framework Preset: **Other**. Build Command dan Output Directory dibiarkan kosong.
 4. Deploy.
 
+## Mengaktifkan akun dan sinkronisasi (Supabase, gratis)
+
+1. Buat akun di https://supabase.com, lalu **New project** (catat password database, simpan baik-baik).
+2. Buka **SQL Editor > New query**, tempel seluruh isi `supabase.sql`, klik **Run**.
+3. Buka **Authentication > Providers > Email**. Untuk memudahkan, matikan **Confirm email** (kalau dibiarkan menyala, pendaftar harus klik link di emailnya dulu).
+4. Buka **Authentication > URL Configuration**, isi **Site URL** dengan alamat Vercel-mu.
+5. Buka **Project Settings > API**. Salin **Project URL** dan kunci **anon public**.
+6. Isi keduanya di `js/config.js`, lalu `git add .`, `git commit`, `git push`. Vercel akan deploy ulang.
+
+Penting:
+- Pakai kunci **anon public** saja. **Jangan** pernah menaruh kunci `service_role` di kode.
+- Keamanan data dijaga aturan Row Level Security di `supabase.sql`: tiap akun hanya bisa membaca dan mengubah datanya sendiri.
+- Proyek Supabase gratis otomatis dijeda kalau tidak dipakai sekitar satu minggu. Buka dashboard-nya lalu klik **Restore** kalau itu terjadi.
+- Link bagikan hanya bisa dibuka lewat fungsi `get_share` berdasarkan id acak. Tabel `shares` tidak bisa dilihat publik. Pemilik bisa mencabut semua link dari dialog Akun.
+
+## Cara kerja sinkronisasi
+
+Perubahan data disimpan otomatis ke cloud sekitar 1,5 detik setelah berhenti mengetik. Saat masuk dari perangkat lain:
+- cloud kosong: data perangkat dikirim ke cloud
+- perangkat masih berisi data contoh, atau tidak berubah sejak sinkron terakhir: data cloud diambil
+- cloud tidak berubah sejak sinkron terakhir: data perangkat dikirim
+- keduanya berubah: kamu diminta memilih yang dipakai
+
+## Uji hitungan (opsional)
+
+```bash
+node -e "const C=require('./js/calc.js'); console.log(Object.keys(C))"
+```
+
 ## Riwayat versi
 
 - **1.0** Hitung UAS minimal untuk target A sampai D, skala nilai bisa diatur.
 - **1.1** Tabel skenario, slider simulasi, template bobot, simpan otomatis, mode gelap.
-- **2.0** (sekarang) Banyak mata kuliah, dashboard, prediksi IPS dari SKS, prioritas mata kuliah, syarat minimal per komponen, mode kehadiran, pembulatan nilai, poin huruf yang bisa diatur, ekspor PNG dan cetak PDF. Data dari versi 1.x dimigrasikan otomatis.
-- **2.5** (rencana) Login dan sinkronisasi database.
+- **2.0** Banyak mata kuliah, dashboard, prediksi IPS dari SKS, prioritas, syarat minimal, mode kehadiran, pembulatan, poin huruf, ekspor PNG dan cetak PDF.
+- **2.5** (sekarang) Login, sinkronisasi cloud antar perangkat, link bagikan baca-saja, watermark.
 - **3.0** (rencana) Saran belajar dengan AI.
+
+---
+Dibuat oleh Rizky Dwi Karunia Sejati. [GitHub](https://github.com/rizkysejati/) · [Instagram](https://www.instagram.com/iky.ikyy_/)
