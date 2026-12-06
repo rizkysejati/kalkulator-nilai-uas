@@ -59,7 +59,24 @@
   }
 
   /* ---------- sinkronisasi ---------- */
-  function fail() { setStatus('Gagal menyinkronkan. Data tetap aman di perangkat ini.', true); }
+  /* Terjemahkan galat Supabase ke petunjuk yang bisa ditindaklanjuti */
+  function explain(err) {
+    var code = String((err && err.code) || ''), m = String((err && err.message) || '');
+    var l = m.toLowerCase();
+    if (code === '42P01' || code === 'PGRST205' || l.indexOf('does not exist') !== -1 || l.indexOf('schema cache') !== -1)
+      return 'Tabel belum dibuat di Supabase. Jalankan supabase.sql di SQL Editor.';
+    if (code === '42501' || l.indexOf('permission denied') !== -1 || l.indexOf('row-level security') !== -1 || l.indexOf('row level security') !== -1)
+      return 'Izin akses belum diberikan. Jalankan ulang supabase.sql (bagian izin akses).';
+    if (l.indexOf('invalid api key') !== -1 || l.indexOf('apikey') !== -1)
+      return 'Kunci API di js/config.js tidak valid. Pakai kunci publishable/anon, bukan secret.';
+    if (l.indexOf('jwt') !== -1) return 'Sesi login habis. Keluar lalu masuk lagi.';
+    if (l.indexOf('failed to fetch') !== -1 || l.indexOf('networkerror') !== -1 || l.indexOf('network') !== -1)
+      return 'Tidak bisa terhubung ke Supabase. Cek koneksi dan Project URL di js/config.js.';
+    return m ? 'Galat Supabase: ' + m : 'Terjadi galat tak dikenal.';
+  }
+  function fail(err) {
+    setStatus('Gagal menyinkronkan. ' + explain(err) + ' Data tetap aman di perangkat ini.', true);
+  }
 
   function push() {
     if (!user) return Promise.resolve();
@@ -172,7 +189,7 @@
     var id = randomId();
     msg('share-msg', 'Membuat link…');
     sb.from('shares').insert({ id: id, owner: user.id, data: snap }).then(function (res) {
-      if (res.error) { msg('share-msg', 'Gagal membuat link.', true); return; }
+      if (res.error) { msg('share-msg', 'Gagal membuat link. ' + explain(res.error), true); return; }
       $('share-url').value = location.href.split(/[?#]/)[0] + '?s=' + id;
       $('share-out').hidden = false;
       msg('share-msg', 'Link dibuat. Isinya ringkasan saat ini; buat link baru kalau datamu berubah.');
@@ -188,7 +205,7 @@
   }
   function revokeShares() {
     sb.from('shares').delete().eq('owner', user.id).then(function (res) {
-      if (res.error) { msg('share-msg', 'Gagal mencabut link.', true); return; }
+      if (res.error) { msg('share-msg', 'Gagal mencabut link. ' + explain(res.error), true); return; }
       $('share-out').hidden = true;
       msg('share-msg', 'Semua link bagikan sudah dicabut.');
     }).catch(function () { msg('share-msg', 'Tidak bisa terhubung. Cek koneksi internetmu.', true); });
@@ -205,6 +222,12 @@
     $('akun-btn').addEventListener('click', function () { if (!dlg.open) dlg.showModal(); });
     $('akun-close').addEventListener('click', function () { dlg.close(); });
     $('akun-form').addEventListener('submit', function (e) { e.preventDefault(); authDo('in'); });
+    $('pw-toggle').addEventListener('click', function () {
+      var inp = $('akun-pass'), show = inp.type === 'password', b = $('pw-toggle');
+      inp.type = show ? 'text' : 'password';
+      b.setAttribute('aria-pressed', show ? 'true' : 'false');
+      b.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    });
     $('akun-up').addEventListener('click', function () { authDo('up'); });
     $('akun-out').addEventListener('click', function () { sb.auth.signOut(); dlg.close(); });
     $('sync-now').addEventListener('click', function () { closeConflict(); syncNow(); });

@@ -293,3 +293,71 @@ select.text-in { appearance: auto; cursor: pointer; }
 #view-share .scen-bar { display: none; }
 
 a.btn { text-decoration: none; display: inline-block; }
+
+/* =====================================================================
+   v2.6: halaman terpisah, menu bawah di HP, polesan
+   ===================================================================== */
+.view:not([hidden]) { animation: view-in .28s ease both; }
+@keyframes view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.self-start { align-self: start; }
+#course-card { margin-bottom: 16px; }
+#course-card[hidden] { display: none; }
+
+/* ikon di menu: disembunyikan di desktop */
+.nav a { display: inline-flex; align-items: center; gap: 6px; transition: background .15s, color .15s; }
+.nav .ico { display: none; }
+.nav .ico svg, .icon-top svg, .pw-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* tombol tema berikon */
+.icon-top { display: inline-flex; align-items: center; gap: 8px; }
+.icon-top svg { width: 18px; height: 18px; }
+#theme[data-mode="light"] .i-sun, #theme[data-mode="dark"] .i-moon { display: none; }
+
+/* kartu dan tombol lebih hidup */
+.card { transition: box-shadow .2s, transform .2s; }
+.btn { transition: transform .12s, background .15s, opacity .15s; }
+.btn:active, .seg button:active, .scen-row:active { transform: scale(.97); }
+.mk-card { transition: transform .15s, box-shadow .15s; }
+.mk-card:hover { transform: translateY(-2px); }
+.bar .eyebrow { flex: none; }
+
+/* kata sandi dengan tombol mata */
+.pw-wrap { position: relative; }
+.pw-wrap .text-in { padding-right: 46px; }
+.pw-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; background: transparent; color: var(--muted); border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.pw-toggle:hover { color: var(--ink); background: var(--field); }
+.pw-toggle .i-eye-off { display: none; }
+.pw-toggle[aria-pressed="true"] .i-eye { display: none; }
+.pw-toggle[aria-pressed="true"] .i-eye-off { display: block; }
+
+/* ---------- HP: menu di bawah ---------- */
+@media (max-width: 760px) {
+  body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  body.no-nav { padding-bottom: 0; }
+  .top { flex-wrap: nowrap; }
+  .brand h1 { font-size: 17px; }
+  .top-right { flex-wrap: nowrap; gap: 8px; }
+  .icon-top .lbl { display: none; }
+  .icon-top { padding: 9px; border-radius: 50%; }
+  .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
+    border-radius: 22px 22px 0 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--card); box-shadow: 0 -6px 24px rgba(0,0,0,.14); flex-wrap: nowrap;
+  }
+  body.no-nav .nav { display: none; }
+  .nav a { flex-direction: column; gap: 3px; padding: 4px 2px; font-size: 11px; background: transparent !important; color: var(--muted); border-radius: 14px; text-align: center; min-width: 0; }
+  .nav .ico { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px; transition: background .2s, color .2s; }
+  .nav a[aria-current="page"] { color: var(--ink); }
+  .nav a[aria-current="page"] .ico { background: var(--lime); color: var(--on-lime); }
+  .nav .nav-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+  /* pilihan mata kuliah: satu baris yang bisa digeser */
+  #course-card { flex-wrap: nowrap; border-radius: 22px; padding: 10px 12px; }
+  #course-card .seg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  #course-card .seg::-webkit-scrollbar { display: none; }
+  #course-card .seg button { white-space: nowrap; flex: none; }
+  #course-card .eyebrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .view:not([hidden]) { animation: none; } .btn:active, .seg button:active, .mk-card:hover { transform: none; } }
+@media print { .nav, #course-card { display: none !important; } }

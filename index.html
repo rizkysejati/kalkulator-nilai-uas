@@ -24,29 +24,50 @@
         <span class="logo" aria-hidden="true">N</span>
         <div>
           <h1>Kalkulator Nilai UAS</h1>
-          <div class="ver">Versi 2.5</div>
+          <div class="ver">Versi 2.6</div>
         </div>
       </div>
       <div class="top-right">
-        <nav class="nav" aria-label="Menu">
-          <a href="#kalkulator" data-route="kalkulator">Kalkulator</a>
-          <a href="#skenario" data-route="skenario">Skenario</a>
-          <a href="#matkul" data-route="matkul">Mata kuliah</a>
-          <a href="#ips" data-route="ips">IPS</a>
-        </nav>
         <button type="button" class="btn ghost" id="akun-btn" hidden>Masuk</button>
-        <button type="button" class="btn ghost" id="theme">Mode gelap</button>
+        <button type="button" class="btn ghost icon-top" id="theme" data-mode="light" aria-label="Ganti tema">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <span class="lbl">Mode gelap</span>
+        </button>
+        <nav class="nav" aria-label="Menu utama">
+          <a href="#kalkulator" data-route="kalkulator">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>
+            <span class="nav-t">Kalkulator</span>
+          </a>
+          <a href="#skenario" data-route="skenario">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+            <span class="nav-t">Skenario</span>
+          </a>
+          <a href="#matkul" data-route="matkul">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v14H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19"/></svg></span>
+            <span class="nav-t">Mata kuliah</span>
+          </a>
+          <a href="#ips" data-route="ips">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span>
+            <span class="nav-t">IPS</span>
+          </a>
+          <a href="#pengaturan" data-route="pengaturan">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
+            <span class="nav-t">Pengaturan</span>
+          </a>
+        </nav>
       </div>
     </header>
 
-    <main>
-      <!-- ============ Kalkulator (mata kuliah aktif) ============ -->
-      <div class="view grid" id="view-kalkulator">
-        <section class="card s12 bar" aria-label="Pilih mata kuliah">
-          <span class="eyebrow">Mata kuliah</span>
-          <div class="seg" id="course-bar" role="group" aria-label="Daftar mata kuliah"></div>
-        </section>
+    <!-- Pilihan mata kuliah aktif: tampil di halaman Kalkulator dan Skenario -->
+    <section class="card bar" id="course-card" aria-label="Pilih mata kuliah">
+      <span class="eyebrow">Mata kuliah</span>
+      <div class="seg" id="course-bar" role="group" aria-label="Daftar mata kuliah"></div>
+    </section>
 
+    <main>
+      <!-- ============ 1. Kalkulator ============ -->
+      <div class="view grid" id="view-kalkulator">
         <section class="card s8" aria-labelledby="h-hero">
           <div class="hero-top">
             <div>
@@ -82,8 +103,7 @@
           </div>
         </section>
 
-        <div class="stack s7">
-        <section class="card" aria-labelledby="h-comp">
+        <section class="card s8" aria-labelledby="h-comp">
           <div class="head">
             <h2 id="h-comp">Komponen nilai</h2>
             <span class="chip" id="wchip"></span>
@@ -102,7 +122,7 @@
           <p class="note warn" id="issue" role="alert" hidden></p>
         </section>
 
-        <section class="card" aria-labelledby="h-ring">
+        <section class="card s4 self-start" aria-labelledby="h-ring">
           <div class="head" style="margin-bottom:12px"><h2 id="h-ring">Progres ke target</h2></div>
           <div class="ring-wrap">
             <div class="ring">
@@ -117,26 +137,11 @@
             </div>
           </div>
         </section>
-        </div>
+      </div>
 
-        <div class="stack s5 top">
-
-          <section class="card" aria-labelledby="h-scale">
-            <div class="head" style="margin-bottom:12px"><h2 id="h-scale">Skala nilai kampus</h2></div>
-            <div class="scale-head" aria-hidden="true"><span>Huruf</span><span>Nilai ≥</span><span>Poin IPS</span></div>
-            <div class="scale" id="scale"></div>
-            <div class="field-block" style="margin-top:14px">
-              <label for="rounding">Pembulatan nilai akhir</label>
-              <select class="text-in" id="rounding">
-                <option value="none">Tanpa pembulatan</option>
-                <option value="nearest">Ke bilangan bulat terdekat (84,5 jadi 85)</option>
-              </select>
-            </div>
-            <p class="hint">Berlaku untuk semua mata kuliah. Tiap kampus dan dosen bisa berbeda, sesuaikan dengan silabus. Nilai di bawah batas D dihitung E (poin 0).</p>
-          </section>
-        </div>
-
-        <section class="card s7" id="skenario" aria-labelledby="h-scen">
+      <!-- ============ 2. Skenario ============ -->
+      <div class="view grid" id="view-skenario" hidden>
+        <section class="card s7" aria-labelledby="h-scen">
           <div class="head" style="margin-bottom:6px"><h2 id="h-scen">Tabel skenario</h2></div>
           <p class="sub" id="scen-cap" style="margin:0 0 14px"></p>
           <p class="note warn" id="scen-msg" hidden></p>
@@ -144,7 +149,7 @@
           <p class="hint">Klik salah satu baris untuk menjadikannya target.</p>
         </section>
 
-        <section class="card s5" aria-labelledby="h-sim">
+        <section class="card s5 self-start" aria-labelledby="h-sim">
           <div class="head" style="margin-bottom:12px"><h2 id="h-sim">Simulasi nilai UAS</h2></div>
           <div class="eyebrow" id="sim-label"></div>
           <div class="big" id="sim-val">0</div>
@@ -160,7 +165,7 @@
         </section>
       </div>
 
-      <!-- ============ Dashboard semua mata kuliah ============ -->
+      <!-- ============ 3. Mata kuliah (dashboard) ============ -->
       <div class="view grid" id="view-matkul" hidden>
         <section class="card lime s12" aria-labelledby="h-mk">
           <div class="sum">
@@ -176,18 +181,9 @@
           </div>
         </section>
         <div class="mk-grid s12" id="mk-grid"></div>
-        <section class="card s12 danger-zone">
-          <div class="head" style="margin-bottom:0">
-            <div>
-              <h2>Data</h2>
-              <p class="sub" style="margin:4px 0 0">Semua data tersimpan di browser ini saja. Reset mengembalikan data contoh.</p>
-            </div>
-            <button type="button" class="btn ghost" id="reset">Reset semua data</button>
-          </div>
-        </section>
       </div>
 
-      <!-- ============ Prediksi IPS ============ -->
+      <!-- ============ 4. Prediksi IPS ============ -->
       <div class="view grid" id="view-ips" hidden>
         <section class="card lime s5" aria-labelledby="h-ips">
           <div>
@@ -219,7 +215,7 @@
           <ol class="prio" id="prio"></ol>
         </section>
 
-        <section class="card s5" aria-labelledby="h-exp">
+        <section class="card s5 self-start" aria-labelledby="h-exp">
           <div class="head" style="margin-bottom:12px"><h2 id="h-exp">Simpan hasil</h2></div>
           <p class="sub" style="margin:0 0 14px">Simpan ringkasan IPS sebagai gambar, atau cetak lalu pilih "Simpan sebagai PDF" di dialog printer.</p>
           <div class="actions" style="margin-top:0">
@@ -228,6 +224,37 @@
           </div>
           <p class="note" id="export-msg" hidden></p>
         </section>
+      </div>
+
+      <!-- ============ 5. Pengaturan ============ -->
+      <div class="view grid" id="view-pengaturan" hidden>
+        <section class="card s7" aria-labelledby="h-scale">
+          <div class="head" style="margin-bottom:12px"><h2 id="h-scale">Skala nilai kampus</h2></div>
+          <div class="scale-head" aria-hidden="true"><span>Huruf</span><span>Nilai ≥</span><span>Poin IPS</span></div>
+          <div class="scale" id="scale"></div>
+          <div class="field-block" style="margin-top:16px">
+            <label for="rounding">Pembulatan nilai akhir</label>
+            <select class="text-in" id="rounding">
+              <option value="none">Tanpa pembulatan</option>
+              <option value="nearest">Ke bilangan bulat terdekat (84,5 jadi 85)</option>
+            </select>
+          </div>
+          <p class="hint">Berlaku untuk semua mata kuliah. Tiap kampus dan dosen bisa berbeda, sesuaikan dengan silabus. Nilai di bawah batas D dihitung E (poin 0).</p>
+        </section>
+
+        <div class="stack s5 self-start">
+          <section class="card" id="akun-open-card" aria-labelledby="h-akun-set" hidden>
+            <div class="head" style="margin-bottom:8px"><h2 id="h-akun-set">Akun dan cloud</h2></div>
+            <p class="sub" style="margin:0 0 12px">Masuk supaya data tersimpan di cloud dan bisa dibuka dari HP maupun laptop, serta untuk membuat link bagikan.</p>
+            <button type="button" class="btn" id="akun-open">Buka akun</button>
+          </section>
+
+          <section class="card" aria-labelledby="h-data">
+            <div class="head" style="margin-bottom:8px"><h2 id="h-data">Data</h2></div>
+            <p class="sub" style="margin:0 0 12px">Semua data tersimpan di browser ini (dan di cloud kalau kamu masuk). Reset mengembalikan data contoh.</p>
+            <button type="button" class="btn ghost" id="reset">Reset semua data</button>
+          </section>
+        </div>
       </div>
 
       <!-- ============ Tampilan baca-saja untuk link bagikan ============ -->
@@ -264,7 +291,6 @@
     </main>
 
     <p class="foot" id="save-note"></p>
-
     <p class="foot" id="cloud-note" hidden></p>
 
     <footer class="watermark">
@@ -289,7 +315,13 @@
         <div class="field-block"><label for="akun-mail">Email</label>
           <input class="text-in" id="akun-mail" type="email" autocomplete="email" inputmode="email"></div>
         <div class="field-block"><label for="akun-pass">Kata sandi (minimal 6 karakter)</label>
-          <input class="text-in" id="akun-pass" type="password" autocomplete="current-password"></div>
+          <div class="pw-wrap">
+            <input class="text-in" id="akun-pass" type="password" autocomplete="current-password">
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Tampilkan kata sandi" aria-pressed="false">
+              <svg class="i-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="i-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.1 7.6A17 17 0 0 0 2 12s3.6 6 10 6c1.4 0 2.7-.3 3.9-.8"/></svg>
+            </button>
+          </div></div>
         <div class="actions" style="margin-top:4px">
           <button type="submit" class="btn" id="akun-in">Masuk</button>
           <button type="button" class="btn ghost" id="akun-up">Daftar</button>

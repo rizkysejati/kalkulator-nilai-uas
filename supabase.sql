@@ -45,3 +45,10 @@ as $$
 $$;
 revoke all on function public.get_share(text) from public;
 grant execute on function public.get_share(text) to anon, authenticated;
+
+-- 3) Izin akses API untuk akun yang sudah login.
+--    Wajib kalau opsi "Grant API access to new tables automatically" saat membuat proyek TIDAK dicentang.
+--    Aman dijalankan ulang. Keamanan per akun tetap dijaga oleh aturan RLS di atas.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.user_data to authenticated;
+grant select, insert, delete on public.shares to authenticated;

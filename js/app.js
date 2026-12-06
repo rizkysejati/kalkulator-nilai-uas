@@ -3,36 +3,37 @@
   'use strict';
   var NU = window.NU, $ = NU.$;
   var THEME_KEY = 'kalkulator-nilai-uas:theme';
-  var VIEWS = ['kalkulator', 'matkul', 'ips'];
+  var VIEWS = ['kalkulator', 'skenario', 'matkul', 'ips', 'pengaturan'];
+  var CALC_VIEWS = ['kalkulator', 'skenario', 'pengaturan'];  /* dirender oleh view-kalkulator */
+  var BAR_VIEWS = ['kalkulator', 'skenario'];                 /* menampilkan pilihan mata kuliah */
   var current = 'kalkulator';
 
-  function show(route, scrollToScen) {
-    var view = route === 'skenario' ? 'kalkulator' : route;
-    if (VIEWS.indexOf(view) === -1) { view = 'kalkulator'; route = 'kalkulator'; }
-    current = view;
-    VIEWS.forEach(function (v) { $('view-' + v).hidden = v !== view; });
+  function markNav(route) {
     document.querySelectorAll('.nav a').forEach(function (a) {
       if (a.getAttribute('data-route') === route) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    if (view === 'kalkulator') NU.viewKalkulator.build();
-    else if (view === 'matkul') NU.viewMatkul.render();
+  }
+
+  function show(route) {
+    if (VIEWS.indexOf(route) === -1) route = 'kalkulator';
+    current = route;
+    VIEWS.forEach(function (v) { $('view-' + v).hidden = v !== route; });
+    $('course-card').hidden = BAR_VIEWS.indexOf(route) === -1;
+    markNav(route);
+    if (CALC_VIEWS.indexOf(route) !== -1) NU.viewKalkulator.build();
+    else if (route === 'matkul') NU.viewMatkul.render();
     else NU.viewIps.render();
 
     var wanted = '#' + route;
     if (location.hash !== wanted) history.replaceState(null, '', wanted);
-    if (route === 'skenario' || scrollToScen) {
-      var el = $('skenario');
-      if (el) el.scrollIntoView({ block: 'start' });
-    } else {
-      window.scrollTo(0, 0);
-    }
+    window.scrollTo(0, 0);
     NU.store.save();
   }
 
   /* refresh(true) membangun ulang tampilan aktif, refresh() hanya menghitung ulang */
   function refresh(full) {
-    if (current === 'kalkulator') { if (full) NU.viewKalkulator.build(); else NU.viewKalkulator.update(); }
+    if (CALC_VIEWS.indexOf(current) !== -1) { if (full) NU.viewKalkulator.build(); else NU.viewKalkulator.update(); }
     else if (current === 'matkul') NU.viewMatkul.render();
     else NU.viewIps.render();
   }
@@ -49,7 +50,9 @@
     return t === 'dark' || t === 'light' ? t : (systemDark() ? 'dark' : 'light');
   }
   function renderThemeButton() {
-    $('theme').textContent = effectiveTheme() === 'dark' ? 'Mode terang' : 'Mode gelap';
+    var dark = effectiveTheme() === 'dark';
+    $('theme').dataset.mode = dark ? 'dark' : 'light';
+    $('theme').querySelector('.lbl').textContent = dark ? 'Mode terang' : 'Mode gelap';
   }
   $('theme').addEventListener('click', function () {
     var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
@@ -77,14 +80,7 @@
 
   window.addEventListener('hashchange', function () {
     var r = location.hash.replace('#', '') || 'kalkulator';
-    var v = r === 'skenario' ? 'kalkulator' : r;
-    if (v === current && r !== 'skenario') {
-      document.querySelectorAll('.nav a').forEach(function (a) {
-        if (a.getAttribute('data-route') === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-      });
-      return;
-    }
-    show(r);
+    if (r !== current) show(r);
   });
   /* Link bagikan: ?s=<id> membuka tampilan baca-saja */
   var shareId = new URLSearchParams(location.search).get('s');
@@ -92,4 +88,10 @@
   NU.cloud.init(shareMode);
   if (shareMode && NU.cloud.enabled()) NU.viewShare.open(shareId);
   else show(location.hash.replace('#', '') || 'kalkulator');
+
+  /* Tombol "Buka akun" di Pengaturan hanya muncul kalau cloud aktif */
+  if (NU.cloud.enabled() && !shareMode) {
+    $('akun-open-card').hidden = false;
+    $('akun-open').addEventListener('click', function () { $('akun-btn').click(); });
+  }
 })();

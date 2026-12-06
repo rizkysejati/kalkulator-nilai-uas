@@ -34,7 +34,9 @@
 
   function open(id) {
     var sb = NU.cloud.client();
-    ['kalkulator', 'matkul', 'ips'].forEach(function (v) { $('view-' + v).hidden = true; });
+    ['kalkulator', 'skenario', 'matkul', 'ips', 'pengaturan'].forEach(function (v) { $('view-' + v).hidden = true; });
+    $('course-card').hidden = true;
+    document.body.classList.add('no-nav');
     $('view-share').hidden = false;
     document.querySelector('.nav').hidden = true;
     $('akun-btn').hidden = true;

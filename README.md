@@ -70,6 +70,7 @@ node -e "const C=require('./js/calc.js'); console.log(Object.keys(C))"
 - **1.1** Tabel skenario, slider simulasi, template bobot, simpan otomatis, mode gelap.
 - **2.0** Banyak mata kuliah, dashboard, prediksi IPS dari SKS, prioritas, syarat minimal, mode kehadiran, pembulatan, poin huruf, ekspor PNG dan cetak PDF.
 - **2.5** (sekarang) Login, sinkronisasi cloud antar perangkat, link bagikan baca-saja, watermark.
+- **2.6**: tampilan dipisah jadi 5 halaman (Kalkulator, Skenario, Mata kuliah, IPS, Pengaturan); di HP menu pindah ke bawah; tombol mata di kata sandi; pesan galat sinkron/link lebih jelas (mis. "Tabel belum dibuat" atau "Izin akses belum diberikan"); animasi halus dan polesan lain.
 - **3.0** (rencana) Saran belajar dengan AI.
 
 ---
