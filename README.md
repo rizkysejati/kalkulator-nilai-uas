@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="Logo Kalkulator Nilai UAS" width="96"></p>
+
 # Kalkulator Nilai UAS
 
 Web statis (HTML, CSS, JavaScript murni, tanpa build) untuk menghitung nilai UAS minimal yang dibutuhkan agar mencapai target nilai akhir, lalu memprediksi IPS dari semua mata kuliah. Akun dan sinkronisasi cloud bersifat opsional.
@@ -73,6 +75,7 @@ node -e "const C=require('./js/calc.js'); console.log(Object.keys(C))"
 - **2.6**: tampilan dipisah jadi 5 halaman (Kalkulator, Skenario, Mata kuliah, IPS, Pengaturan); di HP menu pindah ke bawah; tombol mata di kata sandi; pesan galat sinkron/link lebih jelas (mis. "Tabel belum dibuat" atau "Izin akses belum diberikan"); animasi halus dan polesan lain.
 - **3.0**: tombol "Minta saran AI" di halaman IPS (saran belajar dari Gemini). Lewat fungsi server `api/saran.js`; kunci API disimpan di environment variable Vercel, bukan di kode.
 - **3.1**: AI jadi halaman sendiri (menu "AI"): saran cepat + obrolan bebas soal nilai dan belajar (`api/chat.js`), tombol "Tanya AI soal matkul ini" di Kalkulator, obrolan tersimpan di perangkat.
+- **4.0**: banyak semester + IPK kumulatif + grafik IPS per semester; tanggal UAS per mata kuliah dengan banner pengingat, urutan belajar, dan ekspor kalender (.ics, pengingat H-7/H-3/H-1); isi komponen nilai dari foto/PDF silabus lewat AI (`api/silabus.js`); logo dan ikon baru (`assets/`).
 - **3.0** (rencana) Saran belajar dengan AI.
 
 ---
@@ -87,3 +90,13 @@ Dibuat oleh Rizky Dwi Karunia Sejati. [GitHub](https://github.com/rizkysejati/) 
 4. Deploy ulang (Deployments > titik tiga > Redeploy) agar variabel terbaca.
 
 Kunci tidak pernah dikirim ke browser. Fitur ini hanya jalan di versi online (Vercel); di file lokal akan muncul pesan penjelasan. Ada jeda 20 detik di tombol dan batas 8 permintaan per 10 menit per alamat IP.
+
+
+## Logo dan ikon
+
+Semua ada di folder `assets/`: `logo.svg`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, dan `og-image.png` (1200x630, pratinjau saat link dibagikan).
+Untuk gambar pratinjau repo di GitHub: Settings > General > Social preview > Upload `assets/og-image.png`.
+
+## Catatan data
+
+Data disimpan per semester. Data lama (v1 sampai v3) otomatis dipindah menjadi "Semester 1". Isi `js/config.js` milikmu tidak diubah oleh pembaruan ini.

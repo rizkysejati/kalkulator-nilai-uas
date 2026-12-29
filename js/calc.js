@@ -180,9 +180,18 @@
     return list;
   }
 
+  /* IPK dari daftar semester [{sks, ips}], dibobot SKS. Semester tanpa data dilewati. */
+  function ipk(list) {
+    var pts = 0, sks = 0;
+    list.forEach(function (x) {
+      if (isNum(x.ips) && isNum(x.sks) && x.sks > 0) { pts += x.ips * x.sks; sks += x.sks; }
+    });
+    return { ipk: sks ? pts / sks : null, sks: sks };
+  }
+
   NU.calc = {
     evaluate: evaluate, letterOf: letterOf, pointsOf: pointsOf, minOf: minOf, sortedScale: sortedScale,
-    rowScore: rowScore, statusOf: statusOf, headline: headline, ips: ips, priority: priority, ceil1: ceil1, f1: f1
+    rowScore: rowScore, statusOf: statusOf, headline: headline, ips: ips, ipk: ipk, priority: priority, ceil1: ceil1, f1: f1
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = NU.calc;
 })(typeof window !== 'undefined' ? window : globalThis);

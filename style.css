@@ -392,3 +392,59 @@ a.btn { text-decoration: none; display: inline-block; }
   .nav a { font-size: 10.5px; }
   .chat-log { max-height: 46vh; }
 }
+
+/* =====================================================================
+   v4.0: logo, semester, IPK, hitung mundur UAS, silabus
+   ===================================================================== */
+.logo-img { width: 40px; height: 40px; border-radius: 12px; flex: none; display: block; }
+
+/* pengingat UAS */
+.remind { display: block; margin-bottom: 14px; padding: 12px 18px; border-radius: 18px; background: var(--lime); color: var(--on-lime); font-size: 13px; font-weight: 600; text-decoration: none; line-height: 1.4; }
+.remind.urgent { background: var(--on-lime); color: var(--lime); }
+.remind[hidden] { display: none; }
+
+/* semester */
+.sem-select { width: auto; min-width: 120px; max-width: 180px; padding: 8px 14px; border-radius: 999px; font-weight: 600; flex: none; }
+.sem-select[hidden] { display: none; }
+.sem-list { display: grid; gap: 8px; }
+.sem-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+.sem-row .btn { padding: 9px 14px; }
+.field-block.date { flex: 1 1 150px; min-width: min(100%, 150px); }
+
+/* IPK dan grafik */
+.ipk-top { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; margin: 10px 0 14px; }
+.ipk-top .tiles { min-width: min(100%, 360px); flex: 1 1 320px; max-width: 460px; }
+.chart-wrap { overflow-x: auto; margin: 4px 0 14px; }
+.chart-svg { display: block; max-width: none; }
+.ch-grid { stroke: var(--line); stroke-width: 1; }
+.ch-base { stroke: var(--muted); stroke-width: 1; opacity: .5; }
+.ch-axis, .ch-cat { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.ch-val { fill: var(--ink); font-size: 11px; font-weight: 700; font-family: inherit; }
+.ch-bar path { fill: var(--good); opacity: .45; transition: opacity .15s; }
+.ch-bar.on path, .ch-bar:hover path { opacity: 1; }
+.tbl tr.click { cursor: pointer; }
+.tbl tr.click:hover td, .tbl tr.on td { background: var(--field); }
+.flag.ok { background: var(--lime); color: var(--on-lime); }
+
+/* hitung mundur UAS */
+.uas-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.uas-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--field); }
+.uas-chip { min-width: 74px; text-align: center; padding: 6px 10px; border-radius: 999px; background: var(--card); font-weight: 800; font-size: 13px; }
+.uas-item.urgent .uas-chip { background: var(--on-lime); color: var(--lime); }
+.uas-t { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.uas-main { min-width: 0; }
+.uas-item .btn { padding: 8px 14px; }
+
+/* hasil baca silabus */
+.syl-box { margin-top: 14px; padding: 16px 18px; border-radius: 18px; background: var(--field); }
+.syl-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.syl-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 12px; background: var(--card); font-size: 14px; }
+
+@media (max-width: 760px) {
+  .sem-select { min-width: 0; max-width: 130px; padding: 8px 12px; }
+  .uas-item { grid-template-columns: auto minmax(0, 1fr); }
+  .uas-item .btn { grid-column: 1 / -1; justify-self: start; }
+  .sem-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .remind { border-radius: 16px; padding: 10px 14px; }
+}
+@media print { .remind { display: none !important; } }

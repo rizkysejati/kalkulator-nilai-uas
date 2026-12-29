@@ -21,8 +21,10 @@
     VIEWS.forEach(function (v) { $('view-' + v).hidden = v !== route; });
     $('course-card').hidden = BAR_VIEWS.indexOf(route) === -1;
     markNav(route);
+    NU.viewSemester.render();
+    NU.viewUas.renderBanner();
     if (CALC_VIEWS.indexOf(route) !== -1) NU.viewKalkulator.build();
-    else if (route === 'matkul') NU.viewMatkul.render();
+    else if (route === 'matkul') { NU.viewMatkul.render(); NU.viewUas.render(); }
     else if (route === 'ai') NU.ai.render();
     else NU.viewIps.render();
 
@@ -34,8 +36,10 @@
 
   /* refresh(true) membangun ulang tampilan aktif, refresh() hanya menghitung ulang */
   function refresh(full) {
+    NU.viewSemester.render();
+    NU.viewUas.renderBanner();
     if (CALC_VIEWS.indexOf(current) !== -1) { if (full) NU.viewKalkulator.build(); else NU.viewKalkulator.update(); }
-    else if (current === 'matkul') NU.viewMatkul.render();
+    else if (current === 'matkul') { NU.viewMatkul.render(); NU.viewUas.render(); }
     else if (current === 'ai') NU.ai.render();
     else NU.viewIps.render();
   }
@@ -71,6 +75,9 @@
   NU.viewMatkul.init();
   NU.viewIps.init();
   NU.ai.init();
+  NU.viewSemester.init();
+  NU.viewUas.init();
+  NU.viewSilabus.init();
   renderThemeButton();
 
   /* Klik menu langsung berpindah tanpa menunggu event hash */

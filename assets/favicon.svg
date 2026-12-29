@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kalkulator Nilai UAS">
+  <rect width="512" height="512" rx="116" fill="#12301B"/>
+  <rect x="104" y="316" width="76" height="92" rx="20" fill="#B6EC72" opacity=".5"/>
+  <rect x="218" y="262" width="76" height="146" rx="20" fill="#B6EC72" opacity=".78"/>
+  <rect x="332" y="204" width="76" height="204" rx="20" fill="#B6EC72"/>
+  <path d="M142 262L256 206L370 150" fill="none" stroke="#EDF3E8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="400" cy="128" r="24" fill="#EDF3E8"/>
+</svg>

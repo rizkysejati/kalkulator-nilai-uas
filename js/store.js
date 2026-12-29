@@ -16,6 +16,7 @@
     { name: 'Praktikum', rows: [['Praktikum', 30], ['Tugas', 15], ['Kehadiran', 5], ['UTS', 20], ['UAS', 30]] }
   ];
 
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   var nextId = 1;
   function id() { return nextId++; }
 
@@ -25,7 +26,7 @@
     return r;
   }
   function makeCourse(o) {
-    return { id: id(), name: o.name, sks: o.sks, target: o.target, rows: o.rows, sim: isNum(o.sim) ? o.sim : 75 };
+    return { id: id(), name: o.name, sks: o.sks, target: o.target, rows: o.rows, sim: isNum(o.sim) ? o.sim : 75, uasDate: DATE_RE.test(o.uasDate || '') ? o.uasDate : '' };
   }
 
   function exampleCourses() {
@@ -53,13 +54,28 @@
     return 0;
   }
 
+  /* Data dipegang per semester. S.courses dan S.activeId selalu menunjuk ke semester yang aktif,
+     jadi modul tampilan tidak perlu tahu soal semester. */
   var S = {};
+  function makeSem(name, courses, activeId) {
+    return { id: id(), name: name, courses: courses, activeId: activeId || courses[0].id };
+  }
+  function curSem() {
+    for (var i = 0; i < S.semesters.length; i++) if (S.semesters[i].id === S.semId) return S.semesters[i];
+    return S.semesters[0];
+  }
+  function loadSem() {
+    var sem = curSem();
+    S.semId = sem.id; S.courses = sem.courses; S.activeId = sem.activeId;
+  }
+  function syncSem() { var sem = curSem(); sem.courses = S.courses; sem.activeId = S.activeId; }
   function setAll(o) {
-    S.courses = o.courses; S.activeId = o.activeId; S.scale = o.scale; S.rounding = o.rounding;
+    S.semesters = o.semesters; S.semId = o.semId; S.scale = o.scale; S.rounding = o.rounding;
+    loadSem();
   }
   function defaultData() {
-    var cs = exampleCourses();
-    return { courses: cs, activeId: cs[0].id, scale: cloneScale(DEFAULT_SCALE), rounding: 'none' };
+    var cs = exampleCourses(), sem = makeSem('Semester 1', cs, cs[0].id);
+    return { semesters: [sem], semId: sem.id, scale: cloneScale(DEFAULT_SCALE), rounding: 'none' };
   }
 
   /* ---------- baca dan bersihkan data tersimpan ---------- */
@@ -88,23 +104,38 @@
     if (!c || !Array.isArray(c.rows)) return null;
     var hasT = scale.some(function (g) { return g[0] === c.target; });
     return makeCourse({
-      name: str(c.name, 80), sks: isNum(c.sks) ? clamp(c.sks, 0, 30) : null,
+      name: str(c.name, 80), sks: isNum(c.sks) ? clamp(c.sks, 0, 30) : null, uasDate: c.uasDate,
       target: hasT ? c.target : scale[0][0], sim: isNum(c.sim) ? clamp(c.sim, 0, 100) : 75,
       rows: c.rows.slice(0, 30).map(cleanRow)
     });
+  }
+  function cleanCourses(list, scale, activeIdx) {
+    var courses = list.slice(0, 40).map(function (c) { return cleanCourse(c, scale); }).filter(Boolean);
+    if (!courses.length) return null;
+    var idx = isNum(activeIdx) ? clamp(Math.floor(activeIdx), 0, courses.length - 1) : 0;
+    return { courses: courses, activeId: courses[idx].id };
   }
   function parseData(d) {
     if (!d || typeof d !== 'object') return null;
     var scale = cleanScale(d.scale);
     if (!scale) return null;
-    var list;
-    if (Array.isArray(d.courses)) list = d.courses.slice(0, 40);
-    else if (Array.isArray(d.rows)) list = [{ name: d.course, sks: 3, target: d.target, sim: d.sim, rows: d.rows }]; /* migrasi dari 1.x */
-    else return null;
-    var courses = list.map(function (c) { return cleanCourse(c, scale); }).filter(Boolean);
-    if (!courses.length) return null;
-    var idx = isNum(d.active) ? clamp(Math.floor(d.active), 0, courses.length - 1) : 0;
-    return { courses: courses, activeId: courses[idx].id, scale: scale, rounding: d.rounding === 'nearest' ? 'nearest' : 'none' };
+    var sems = [], semIdx = 0;
+    if (Array.isArray(d.semesters)) {                       /* versi 4.x */
+      d.semesters.slice(0, 20).forEach(function (s, i) {
+        var p = s && Array.isArray(s.courses) ? cleanCourses(s.courses, scale, s.active) : null;
+        if (p) sems.push(makeSem(str(s.name, 40) || 'Semester ' + (i + 1), p.courses, p.activeId));
+      });
+      if (isNum(d.sem)) semIdx = clamp(Math.floor(d.sem), 0, Math.max(0, sems.length - 1));
+    } else {
+      var list;
+      if (Array.isArray(d.courses)) list = d.courses;      /* versi 2.x dan 3.x: satu semester */
+      else if (Array.isArray(d.rows)) list = [{ name: d.course, sks: 3, target: d.target, sim: d.sim, rows: d.rows }]; /* 1.x */
+      else return null;
+      var p1 = cleanCourses(list, scale, d.active);
+      if (p1) sems.push(makeSem('Semester 1', p1.courses, p1.activeId));
+    }
+    if (!sems.length) return null;
+    return { semesters: sems, semId: sems[semIdx].id, scale: scale, rounding: d.rounding === 'nearest' ? 'nearest' : 'none' };
   }
 
   function readKey(k) {
@@ -115,18 +146,21 @@
   }
 
   /* Bentuk data yang disimpan (tanpa id sementara). Dipakai localStorage dan cloud. */
-  function serialize(o) {
-    var idx = 0;
-    o.courses.forEach(function (c, i) { if (c.id === o.activeId) idx = i; });
+  function serCourse(c) {
     return {
-      v: 2, active: idx, rounding: o.rounding, scale: o.scale,
-      courses: o.courses.map(function (c) {
-        return {
-          name: c.name, sks: c.sks, target: c.target, sim: c.sim,
-          rows: c.rows.map(function (r) { return { name: r.name, w: r.w, s: r.s, min: r.min, att: r.att }; })
-        };
-      })
+      name: c.name, sks: c.sks, target: c.target, sim: c.sim, uasDate: c.uasDate,
+      rows: c.rows.map(function (r) { return { name: r.name, w: r.w, s: r.s, min: r.min, att: r.att }; })
     };
+  }
+  function serialize(o) {
+    var semIdx = 0;
+    var sems = o.semesters.map(function (sm, i) {
+      var cs = sm.courses, aid = sm.activeId, ai = 0;
+      cs.forEach(function (c, k) { if (c.id === aid) ai = k; });
+      if (sm.id === o.semId) semIdx = i;
+      return { name: sm.name, active: ai, courses: cs.map(serCourse) };
+    });
+    return { v: 3, rounding: o.rounding, scale: o.scale, sem: semIdx, semesters: sems };
   }
   var PRISTINE = NU.canon(serialize(defaultData()));
 
@@ -160,7 +194,38 @@
     },
     reset: function () { setAll(defaultData()); store.save(); },
 
-    exportData: function () { return serialize(S); },
+    /* ---- semester ---- */
+    semesters: function () { syncSem(); return S.semesters; },
+    setSem: function (sid) {
+      syncSem();
+      S.semId = sid; loadSem();
+      store.save();
+    },
+    addSem: function (name) {
+      syncSem();
+      var rows = PRESETS[0].rows.map(function (x) { return makeRow(x[0], x[1], null); });
+      var c = makeCourse({ name: 'Mata kuliah 1', sks: 3, target: S.scale[0][0], rows: rows });
+      var sem = makeSem(str(name, 40) || 'Semester ' + (S.semesters.length + 1), [c], c.id);
+      S.semesters.push(sem);
+      S.semId = sem.id; loadSem();
+      store.save();
+      return sem;
+    },
+    renameSem: function (sid, name) {
+      S.semesters.forEach(function (s) { if (s.id === sid) s.name = str(name, 40); });
+      store.save();
+    },
+    removeSem: function (sid) {
+      if (S.semesters.length < 2) return;
+      syncSem();
+      var idx = 0;
+      S.semesters.forEach(function (s, i) { if (s.id === sid) idx = i; });
+      S.semesters.splice(idx, 1);
+      if (S.semId === sid) { S.semId = S.semesters[Math.min(idx, S.semesters.length - 1)].id; loadSem(); }
+      store.save();
+    },
+
+    exportData: function () { syncSem(); return serialize(S); },
     importData: function (d) {
       var p = parseData(d);
       if (!p) return false;
@@ -168,10 +233,11 @@
       store.save();
       return true;
     },
-    isPristine: function () { return NU.canon(serialize(S)) === PRISTINE; },
+    isPristine: function () { syncSem(); return NU.canon(serialize(S)) === PRISTINE; },
     afterSave: null,
 
     save: function () {
+      syncSem();
       var data = serialize(S);
       try { localStorage.setItem(KEY, JSON.stringify(data)); store.saveOk = true; }
       catch (e) { store.saveOk = false; }

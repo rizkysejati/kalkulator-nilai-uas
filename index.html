@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kalkulator Nilai UAS</title>
   <meta name="description" content="Hitung nilai UAS minimal untuk target nilai akhir, dan prediksi IPS dari semua mata kuliah.">
+  <meta name="theme-color" content="#12301B">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kalkulator Nilai UAS">
+  <meta property="og:description" content="Hitung nilai UAS minimal untuk target nilaimu, prediksi IPS dan IPK, dan dapatkan saran belajar dari AI.">
+  <meta property="og:image" content="https://kalkulator-nilai-uas.vercel.app/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -21,10 +30,10 @@
   <div class="app">
     <header class="top">
       <div class="brand">
-        <span class="logo" aria-hidden="true">N</span>
+        <img class="logo-img" src="assets/logo.svg" width="40" height="40" alt="">
         <div>
           <h1>Kalkulator Nilai UAS</h1>
-          <div class="ver">Versi 3.1</div>
+          <div class="ver">Versi 4.0</div>
         </div>
       </div>
       <div class="top-right">
@@ -63,8 +72,12 @@
       </div>
     </header>
 
+    <a class="remind" id="remind" href="#matkul" hidden></a>
+
     <!-- Pilihan mata kuliah aktif: tampil di halaman Kalkulator dan Skenario -->
     <section class="card bar" id="course-card" aria-label="Pilih mata kuliah">
+      <label class="sr-only" for="sem-select">Semester</label>
+      <select class="text-in sem-select" id="sem-select"></select>
       <span class="eyebrow">Mata kuliah</span>
       <div class="seg" id="course-bar" role="group" aria-label="Daftar mata kuliah"></div>
     </section>
@@ -87,6 +100,10 @@
               <div class="field-block narrow">
                 <label for="sks">SKS</label>
                 <input class="num-in" id="sks" type="number" min="1" max="30" step="1" inputmode="numeric">
+              </div>
+              <div class="field-block date">
+                <label for="uas-date">Tanggal UAS</label>
+                <input class="text-in" id="uas-date" type="date">
               </div>
             </div>
           </div>
@@ -121,8 +138,12 @@
           <div class="rows" id="rows"></div>
           <div class="actions">
             <button type="button" class="btn" id="add">+ Tambah komponen</button>
+            <button type="button" class="btn ghost" id="syl-btn">Isi dari silabus (foto/PDF)</button>
             <button type="button" class="btn ghost" id="del-course">Hapus mata kuliah ini</button>
           </div>
+          <input type="file" id="syl-file" accept="image/*,application/pdf" hidden>
+          <div class="syl-box" id="syl-box" hidden></div>
+          <p class="note" id="syl-msg" role="status" hidden></p>
           <p class="hint">Kosongkan kolom nilai pada komponen yang belum keluar, biasanya UAS. Tombol ⋯ di tiap baris membuka syarat nilai minimal dan mode kehadiran. Memilih template tidak menghapus nilai komponen yang namanya sama.</p>
           <p class="note warn" id="issue" role="alert" hidden></p>
         </section>
@@ -185,11 +206,44 @@
             </div>
           </div>
         </section>
+        <section class="card s12" aria-labelledby="h-uas">
+          <div class="head" style="margin-bottom:6px">
+            <h2 id="h-uas">Hitung mundur UAS</h2>
+            <button type="button" class="btn ghost" id="uas-ics-all" hidden>Semua ke kalender</button>
+          </div>
+          <p class="sub" style="margin:0 0 14px">Isi tanggal UAS di halaman Kalkulator. Urutan belajar mengutamakan ujian yang paling dekat dan nilai UAS yang paling tinggi dibutuhkan.</p>
+          <ol class="uas-list" id="uas-list"></ol>
+          <p class="hint" id="uas-hint"></p>
+        </section>
         <div class="mk-grid s12" id="mk-grid"></div>
       </div>
 
       <!-- ============ 4. Prediksi IPS ============ -->
       <div class="view grid" id="view-ips" hidden>
+        <section class="card s12" aria-labelledby="h-ipk">
+          <div class="head" style="margin-bottom:6px"><h2 id="h-ipk">Perkembangan IPS dan IPK</h2></div>
+          <div class="ipk-top">
+            <div>
+              <div class="eyebrow">IPK kumulatif</div>
+              <div class="big" id="ipk-big">–</div>
+              <div class="sub" id="ipk-note"></div>
+            </div>
+            <div class="tiles tiles3">
+              <div class="tile"><b id="ipk-sem">0</b><span>Semester</span></div>
+              <div class="tile"><b id="ipk-sks">0</b><span>Total SKS</span></div>
+              <div class="tile"><b id="ipk-best">–</b><span>IPS tertinggi</span></div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="ipk-chart" role="img" aria-label="Grafik IPS tiap semester"></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Semester</th><th class="r">SKS</th><th class="r">IPS</th><th class="r">Rentang</th></tr></thead>
+              <tbody id="ipk-table"></tbody>
+            </table>
+          </div>
+          <p class="hint">Dihitung dari target nilai tiap mata kuliah. Untuk semester yang sudah selesai, ubah targetnya menjadi nilai huruf yang sebenarnya kamu dapat. Klik baris untuk membuka semester itu.</p>
+        </section>
+
         <section class="card lime s5" aria-labelledby="h-ips">
           <div>
             <div class="eyebrow" id="h-ips">IPS jika semua target tercapai</div>
@@ -277,6 +331,13 @@
         </section>
 
         <div class="stack s5 self-start">
+          <section class="card" aria-labelledby="h-sem">
+            <div class="head" style="margin-bottom:8px"><h2 id="h-sem">Semester</h2></div>
+            <p class="sub" style="margin:0 0 12px">Tiap semester punya daftar mata kuliah sendiri. IPK dihitung dari semuanya.</p>
+            <div class="sem-list" id="sem-list"></div>
+            <div class="actions"><button type="button" class="btn" id="sem-add">+ Tambah semester</button></div>
+          </section>
+
           <section class="card" id="akun-open-card" aria-labelledby="h-akun-set" hidden>
             <div class="head" style="margin-bottom:8px"><h2 id="h-akun-set">Akun dan cloud</h2></div>
             <p class="sub" style="margin:0 0 12px">Masuk supaya data tersimpan di cloud dan bisa dibuka dari HP maupun laptop, serta untuk membuat link bagikan.</p>
@@ -404,6 +465,9 @@
   <script src="js/view-matkul.js" defer></script>
   <script src="js/view-ips.js" defer></script>
   <script src="js/view-share.js" defer></script>
+  <script src="js/view-semester.js" defer></script>
+  <script src="js/view-uas.js" defer></script>
+  <script src="js/view-silabus.js" defer></script>
   <script src="js/ai.js" defer></script>
   <script src="js/export.js" defer></script>
   <!-- Cloud (opsional): isi js/config.js untuk mengaktifkan -->

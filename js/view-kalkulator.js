@@ -283,6 +283,7 @@
     var c = course();
     $('course').value = c.name;
     $('sks').value = c.sks === null ? '' : c.sks;
+    $('uas-date').value = c.uasDate || '';
     $('rounding').value = S.rounding;
     $('del-course').disabled = S.courses.length < 2;
     buildTargets(); buildScale(); buildRows();
@@ -293,6 +294,11 @@
     buildPresets();
     $('course').addEventListener('input', function () { course().name = this.value; update(); });
     $('sks').addEventListener('input', function () { course().sks = parse(this.value); update(); });
+    $('uas-date').addEventListener('change', function () {
+      course().uasDate = /^\d{4}-\d{2}-\d{2}$/.test(this.value) ? this.value : '';
+      store.save();
+      if (NU.viewUas) NU.viewUas.renderBanner();
+    });
     $('rounding').addEventListener('change', function () { S.rounding = this.value === 'nearest' ? 'nearest' : 'none'; update(); });
     $('add').addEventListener('click', function () {
       var r = store.makeRow('Komponen baru', 0, null);

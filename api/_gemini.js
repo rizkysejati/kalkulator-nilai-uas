@@ -66,6 +66,7 @@ async function ask(key, opts) {
       contents: opts.contents,
       generationConfig: { temperature: opts.temperature == null ? 0.6 : opts.temperature, maxOutputTokens: opts.maxTokens || 700 }
     };
+    if (opts.json) payload.generationConfig.responseMimeType = 'application/json';
     if (opts.system) payload.systemInstruction = { parts: [{ text: opts.system }] };
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',

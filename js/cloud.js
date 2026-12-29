@@ -114,9 +114,13 @@
 
   function askConflict(remote) {
     paused = true;
-    var cloudN = Array.isArray(remote.courses) ? remote.courses.length : 0;
+    function count(d) {
+      if (Array.isArray(d.semesters)) return d.semesters.reduce(function (n, x) { return n + (Array.isArray(x.courses) ? x.courses.length : 0); }, 0);
+      return Array.isArray(d.courses) ? d.courses.length : 0;
+    }
+    var cloudN = count(remote), localN = count(store.exportData());
     $('conflict-text').textContent = 'Data di cloud (' + cloudN + ' mata kuliah) berbeda dengan data di perangkat ini (' +
-      S.courses.length + ' mata kuliah). Pilih yang dipakai. Yang tidak dipilih akan tertimpa.';
+      localN + ' mata kuliah). Pilih yang dipakai. Yang tidak dipilih akan tertimpa.';
     $('akun-conflict').hidden = false;
     setStatus('Perlu keputusan: data berbeda', true);
     $('use-cloud').onclick = function () { closeConflict(); takeRemote(remote); };
