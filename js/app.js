@@ -3,7 +3,7 @@
   'use strict';
   var NU = window.NU, $ = NU.$;
   var THEME_KEY = 'kalkulator-nilai-uas:theme';
-  var VIEWS = ['kalkulator', 'skenario', 'matkul', 'ips', 'pengaturan'];
+  var VIEWS = ['kalkulator', 'skenario', 'matkul', 'ips', 'ai', 'pengaturan'];
   var CALC_VIEWS = ['kalkulator', 'skenario', 'pengaturan'];  /* dirender oleh view-kalkulator */
   var BAR_VIEWS = ['kalkulator', 'skenario'];                 /* menampilkan pilihan mata kuliah */
   var current = 'kalkulator';
@@ -23,6 +23,7 @@
     markNav(route);
     if (CALC_VIEWS.indexOf(route) !== -1) NU.viewKalkulator.build();
     else if (route === 'matkul') NU.viewMatkul.render();
+    else if (route === 'ai') NU.ai.render();
     else NU.viewIps.render();
 
     var wanted = '#' + route;
@@ -35,6 +36,7 @@
   function refresh(full) {
     if (CALC_VIEWS.indexOf(current) !== -1) { if (full) NU.viewKalkulator.build(); else NU.viewKalkulator.update(); }
     else if (current === 'matkul') NU.viewMatkul.render();
+    else if (current === 'ai') NU.ai.render();
     else NU.viewIps.render();
   }
 

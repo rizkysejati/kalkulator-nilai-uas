@@ -72,6 +72,7 @@ node -e "const C=require('./js/calc.js'); console.log(Object.keys(C))"
 - **2.5** (sekarang) Login, sinkronisasi cloud antar perangkat, link bagikan baca-saja, watermark.
 - **2.6**: tampilan dipisah jadi 5 halaman (Kalkulator, Skenario, Mata kuliah, IPS, Pengaturan); di HP menu pindah ke bawah; tombol mata di kata sandi; pesan galat sinkron/link lebih jelas (mis. "Tabel belum dibuat" atau "Izin akses belum diberikan"); animasi halus dan polesan lain.
 - **3.0**: tombol "Minta saran AI" di halaman IPS (saran belajar dari Gemini). Lewat fungsi server `api/saran.js`; kunci API disimpan di environment variable Vercel, bukan di kode.
+- **3.1**: AI jadi halaman sendiri (menu "AI"): saran cepat + obrolan bebas soal nilai dan belajar (`api/chat.js`), tombol "Tanya AI soal matkul ini" di Kalkulator, obrolan tersimpan di perangkat.
 - **3.0** (rencana) Saran belajar dengan AI.
 
 ---

@@ -24,7 +24,7 @@
         <span class="logo" aria-hidden="true">N</span>
         <div>
           <h1>Kalkulator Nilai UAS</h1>
-          <div class="ver">Versi 3.0</div>
+          <div class="ver">Versi 3.1</div>
         </div>
       </div>
       <div class="top-right">
@@ -50,6 +50,10 @@
           <a href="#ips" data-route="ips">
             <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span>
             <span class="nav-t">IPS</span>
+          </a>
+          <a href="#ai" data-route="ai">
+            <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+            <span class="nav-t">AI</span>
           </a>
           <a href="#pengaturan" data-route="pengaturan">
             <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
@@ -97,6 +101,7 @@
             <div class="sub" id="res-sub"></div>
           </div>
           <span class="pill" id="res-pill"></span>
+          <button type="button" class="btn ask-ai" id="ask-ai">Tanya AI soal matkul ini</button>
           <div class="tiles">
             <div class="tile"><b id="t-max">–</b><span>Nilai akhir maksimal</span></div>
             <div class="tile"><b id="t-min">–</b><span>Nilai akhir minimal</span></div>
@@ -225,16 +230,37 @@
           <p class="note" id="export-msg" hidden></p>
         </section>
 
-        <section class="card s12" aria-labelledby="h-ai">
-          <div class="head" style="margin-bottom:6px"><h2 id="h-ai">Saran belajar AI</h2></div>
+      </div>
+
+      <!-- ============ 5. AI ============ -->
+      <div class="view grid" id="view-ai" hidden>
+        <section class="card s5 self-start" aria-labelledby="h-ai">
+          <div class="head" style="margin-bottom:6px"><h2 id="h-ai">Saran cepat</h2></div>
           <p class="sub" style="margin:0 0 14px">AI membaca nilai sementara, target, dan prioritasmu, lalu menyusun saran belajar singkat. Yang dikirim hanya nama mata kuliah dan angka, bukan data akunmu.</p>
           <div class="actions" style="margin-top:0"><button type="button" class="btn" id="ai-btn">Minta saran AI</button></div>
           <div class="ai-out" id="ai-out" hidden></div>
           <p class="note" id="ai-msg" role="status" hidden></p>
         </section>
+
+        <section class="card s7" aria-labelledby="h-chat">
+          <div class="head" style="margin-bottom:6px">
+            <h2 id="h-chat">Ngobrol dengan AI</h2>
+            <button type="button" class="btn ghost" id="chat-clear" hidden>Hapus obrolan</button>
+          </div>
+          <p class="sub" style="margin:0 0 12px" id="chat-ctx"></p>
+          <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+          <div class="chips" id="chat-chips" aria-label="Contoh pertanyaan"></div>
+          <form class="chat-form" id="chat-form" novalidate>
+            <label class="sr-only" for="chat-in">Pesan untuk AI</label>
+            <textarea class="text-in chat-in" id="chat-in" rows="1" maxlength="500" placeholder="Tanya pendapat, strategi, atau jadwal belajar…"></textarea>
+            <button type="submit" class="btn" id="chat-send">Kirim</button>
+          </form>
+          <p class="note" id="chat-msg" role="status" hidden></p>
+          <p class="hint">AI bisa keliru. Anggap jawabannya masukan, bukan kepastian. Obrolan hanya tersimpan di perangkat ini.</p>
+        </section>
       </div>
 
-      <!-- ============ 5. Pengaturan ============ -->
+      <!-- ============ 6. Pengaturan ============ -->
       <div class="view grid" id="view-pengaturan" hidden>
         <section class="card s7" aria-labelledby="h-scale">
           <div class="head" style="margin-bottom:12px"><h2 id="h-scale">Skala nilai kampus</h2></div>
