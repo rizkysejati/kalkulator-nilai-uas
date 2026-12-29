@@ -68,6 +68,7 @@
   NU.viewKalkulator.init();
   NU.viewMatkul.init();
   NU.viewIps.init();
+  NU.ai.init();
   renderThemeButton();
 
   /* Klik menu langsung berpindah tanpa menunggu event hash */

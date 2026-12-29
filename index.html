@@ -24,7 +24,7 @@
         <span class="logo" aria-hidden="true">N</span>
         <div>
           <h1>Kalkulator Nilai UAS</h1>
-          <div class="ver">Versi 2.6</div>
+          <div class="ver">Versi 3.0</div>
         </div>
       </div>
       <div class="top-right">
@@ -224,6 +224,14 @@
           </div>
           <p class="note" id="export-msg" hidden></p>
         </section>
+
+        <section class="card s12" aria-labelledby="h-ai">
+          <div class="head" style="margin-bottom:6px"><h2 id="h-ai">Saran belajar AI</h2></div>
+          <p class="sub" style="margin:0 0 14px">AI membaca nilai sementara, target, dan prioritasmu, lalu menyusun saran belajar singkat. Yang dikirim hanya nama mata kuliah dan angka, bukan data akunmu.</p>
+          <div class="actions" style="margin-top:0"><button type="button" class="btn" id="ai-btn">Minta saran AI</button></div>
+          <div class="ai-out" id="ai-out" hidden></div>
+          <p class="note" id="ai-msg" role="status" hidden></p>
+        </section>
       </div>
 
       <!-- ============ 5. Pengaturan ============ -->
@@ -370,6 +378,7 @@
   <script src="js/view-matkul.js" defer></script>
   <script src="js/view-ips.js" defer></script>
   <script src="js/view-share.js" defer></script>
+  <script src="js/ai.js" defer></script>
   <script src="js/export.js" defer></script>
   <!-- Cloud (opsional): isi js/config.js untuk mengaktifkan -->
   <script src="js/config.js" defer></script>

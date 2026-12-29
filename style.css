@@ -361,3 +361,10 @@ a.btn { text-decoration: none; display: inline-block; }
 }
 @media (prefers-reduced-motion: reduce) { .view:not([hidden]) { animation: none; } .btn:active, .seg button:active, .mk-card:hover { transform: none; } }
 @media print { .nav, #course-card { display: none !important; } }
+
+/* ---------- v3.0: saran AI ---------- */
+.ai-out { margin-top: 16px; padding: 16px 18px; border-radius: 18px; background: var(--field); }
+.ai-out p { margin: 0 0 10px; line-height: 1.55; }
+.ai-out p:last-child, .ai-out ul:last-child { margin-bottom: 0; }
+.ai-list { margin: 0 0 10px; padding-left: 20px; display: grid; gap: 8px; line-height: 1.55; }
+@media print { #h-ai, .ai-out { display: block; } }

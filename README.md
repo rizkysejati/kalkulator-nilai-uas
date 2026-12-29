@@ -71,7 +71,18 @@ node -e "const C=require('./js/calc.js'); console.log(Object.keys(C))"
 - **2.0** Banyak mata kuliah, dashboard, prediksi IPS dari SKS, prioritas, syarat minimal, mode kehadiran, pembulatan, poin huruf, ekspor PNG dan cetak PDF.
 - **2.5** (sekarang) Login, sinkronisasi cloud antar perangkat, link bagikan baca-saja, watermark.
 - **2.6**: tampilan dipisah jadi 5 halaman (Kalkulator, Skenario, Mata kuliah, IPS, Pengaturan); di HP menu pindah ke bawah; tombol mata di kata sandi; pesan galat sinkron/link lebih jelas (mis. "Tabel belum dibuat" atau "Izin akses belum diberikan"); animasi halus dan polesan lain.
+- **3.0**: tombol "Minta saran AI" di halaman IPS (saran belajar dari Gemini). Lewat fungsi server `api/saran.js`; kunci API disimpan di environment variable Vercel, bukan di kode.
 - **3.0** (rencana) Saran belajar dengan AI.
 
 ---
 Dibuat oleh Rizky Dwi Karunia Sejati. [GitHub](https://github.com/rizkysejati/) · [Instagram](https://www.instagram.com/iky.ikyy_/)
+
+
+## Saran AI (v3.0)
+
+1. Buat kunci gratis di https://aistudio.google.com/apikey.
+2. Vercel: Project > Settings > Environment Variables > tambah `GEMINI_API_KEY` = kunci itu (centang Production, Preview, Development).
+3. Opsional: `GEMINI_MODEL` untuk memaksa nama model tertentu. Tanpa ini, fungsi mencoba beberapa model Flash berurutan.
+4. Deploy ulang (Deployments > titik tiga > Redeploy) agar variabel terbaca.
+
+Kunci tidak pernah dikirim ke browser. Fitur ini hanya jalan di versi online (Vercel); di file lokal akan muncul pesan penjelasan. Ada jeda 20 detik di tombol dan batas 8 permintaan per 10 menit per alamat IP.
